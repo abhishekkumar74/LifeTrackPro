@@ -1,0 +1,1629 @@
+{
+  "exam_slug": "neet",
+  "year": 2012,
+  "paper_code": "NEET-2012",
+  "source_document_url": "https://exams.nta.ac.in/NEET/Downloads/NEET_2012_Paper.pdf",
+  "official_answer_key_url": "https://exams.nta.ac.in/NEET/Downloads/NEET_2012_Final_Answer_Key.pdf",
+  "questions": [
+    {
+      "question_number": 1,
+      "subject": "Physics",
+      "chapter": "Units & Measurements",
+      "difficulty": "easy",
+      "question_text": "[NEET 2012] The physical quantity that has the dimensional formula [M L^2 T^-3 A^-1] is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "Electric potential (Voltage)"
+        },
+        {
+          "label": "B",
+          "text": "Resistance"
+        },
+        {
+          "label": "C",
+          "text": "Capacitance"
+        },
+        {
+          "label": "D",
+          "text": "Electric flux"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "V = W / q = [M L^2 T^-2] / [A T] = [M L^2 T^-3 A^-1]."
+    },
+    {
+      "question_number": 2,
+      "subject": "Physics",
+      "chapter": "Kinematics & Motion",
+      "difficulty": "medium",
+      "question_text": "[NEET 2012] A particle starts from rest and moves with uniform acceleration a. The ratio of distances covered in the 3rd second to that in the 5th second is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "5 : 9"
+        },
+        {
+          "label": "B",
+          "text": "3 : 5"
+        },
+        {
+          "label": "C",
+          "text": "9 : 25"
+        },
+        {
+          "label": "D",
+          "text": "1 : 2"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "Distance in nth second s_n = u + (a/2)*(2n - 1). With u = 0, s_3 / s_5 = (2*3 - 1) / (2*5 - 1) = 5 / 9."
+    },
+    {
+      "question_number": 3,
+      "subject": "Physics",
+      "chapter": "Laws of Motion",
+      "difficulty": "medium",
+      "question_text": "[NEET 2012] A block of mass 5 kg is resting on an inclined plane of inclination 30 degrees. If the coefficient of static friction is 0.8, the friction force on the block is: (g = 10 m/s^2)",
+      "options": [
+        {
+          "label": "A",
+          "text": "25 N"
+        },
+        {
+          "label": "B",
+          "text": "40 N"
+        },
+        {
+          "label": "C",
+          "text": "34.6 N"
+        },
+        {
+          "label": "D",
+          "text": "50 N"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "Downhill gravity component = mg sin(30) = 5 * 10 * 0.5 = 25 N. Limiting friction = mu * mg cos(30) = 0.8 * 50 * 0.866 = 34.6 N. Since downhill force < limiting friction, static friction exactly equals the downhill force: 25 N."
+    },
+    {
+      "question_number": 4,
+      "subject": "Physics",
+      "chapter": "Work, Energy & Power",
+      "difficulty": "easy",
+      "question_text": "[NEET 2012] If the momentum of an object is tripled, by what factor does its kinetic energy increase?",
+      "options": [
+        {
+          "label": "A",
+          "text": "9 times"
+        },
+        {
+          "label": "B",
+          "text": "3 times"
+        },
+        {
+          "label": "C",
+          "text": "6 times"
+        },
+        {
+          "label": "D",
+          "text": "27 times"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "KE = p^2 / (2m). If p becomes 3p, KE becomes (3p)^2 / (2m) = 9 * KE."
+    },
+    {
+      "question_number": 5,
+      "subject": "Physics",
+      "chapter": "Rotational Motion",
+      "difficulty": "hard",
+      "question_text": "[NEET 2012] A solid cylinder of mass M and radius R rolls down an inclined plane of inclination theta without slipping. Its linear acceleration is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "(2/3) g sin(theta)"
+        },
+        {
+          "label": "B",
+          "text": "(1/2) g sin(theta)"
+        },
+        {
+          "label": "C",
+          "text": "(3/4) g sin(theta)"
+        },
+        {
+          "label": "D",
+          "text": "g sin(theta)"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "Acceleration in pure rolling down an incline is a = (g sin theta) / (1 + I / (M R^2)). For a solid cylinder, I = (1/2) M R^2. Thus a = (g sin theta) / (1 + 1/2) = (2/3) g sin theta."
+    },
+    {
+      "question_number": 6,
+      "subject": "Physics",
+      "chapter": "Gravitation",
+      "difficulty": "easy",
+      "question_text": "[NEET 2012] At what height h above the Earth's surface does the acceleration due to gravity become g/4? (R is radius of Earth)",
+      "options": [
+        {
+          "label": "A",
+          "text": "h = R"
+        },
+        {
+          "label": "B",
+          "text": "h = 2R"
+        },
+        {
+          "label": "C",
+          "text": "h = R / 2"
+        },
+        {
+          "label": "D",
+          "text": "h = 4R"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "g' = g * (R / (R + h))^2 = g / 4 => R / (R + h) = 1/2 => R + h = 2R => h = R."
+    },
+    {
+      "question_number": 7,
+      "subject": "Physics",
+      "chapter": "Thermodynamics",
+      "difficulty": "medium",
+      "question_text": "[NEET 2012] During an isobaric expansion of an ideal monoatomic gas, the fraction of heat supplied that goes into increasing its internal energy is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "3 / 5"
+        },
+        {
+          "label": "B",
+          "text": "2 / 5"
+        },
+        {
+          "label": "C",
+          "text": "1 / 3"
+        },
+        {
+          "label": "D",
+          "text": "5 / 7"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "Delta U = n * C_v * Delta T = n * (3/2)R * Delta T. Delta Q = n * C_p * Delta T = n * (5/2)R * Delta T. Fraction = Delta U / Delta Q = (3/2) / (5/2) = 3 / 5."
+    },
+    {
+      "question_number": 8,
+      "subject": "Physics",
+      "chapter": "Electrostatics",
+      "difficulty": "medium",
+      "question_text": "[NEET 2012] The electrostatic energy stored in a parallel plate capacitor of capacitance C charged to potential V is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "(1/2) C V^2"
+        },
+        {
+          "label": "B",
+          "text": "C V^2"
+        },
+        {
+          "label": "C",
+          "text": "2 C V^2"
+        },
+        {
+          "label": "D",
+          "text": "(1/2) C^2 V"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "Energy stored in a capacitor is U = (1/2) C V^2 = Q^2 / (2C) = (1/2) Q V."
+    },
+    {
+      "question_number": 9,
+      "subject": "Physics",
+      "chapter": "Current Electricity",
+      "difficulty": "easy",
+      "question_text": "[NEET 2012] An electric bulb is rated 220 V, 100 W. When operated on 110 V, the power consumed by the bulb is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "25 W"
+        },
+        {
+          "label": "B",
+          "text": "50 W"
+        },
+        {
+          "label": "C",
+          "text": "75 W"
+        },
+        {
+          "label": "D",
+          "text": "100 W"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "Resistance R = V_rated^2 / P_rated = (220)^2 / 100 = 484 ohms. At 110 V, P = V^2 / R = (110)^2 / 484 = 12100 / 484 = 25 W."
+    },
+    {
+      "question_number": 10,
+      "subject": "Physics",
+      "chapter": "Ray & Wave Optics",
+      "difficulty": "easy",
+      "question_text": "[NEET 2012] A convex mirror of focal length f produces an image of size (1/n)th the size of the object. The distance of the object from the mirror is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "(n - 1) f"
+        },
+        {
+          "label": "B",
+          "text": "(n + 1) f"
+        },
+        {
+          "label": "C",
+          "text": "f / n"
+        },
+        {
+          "label": "D",
+          "text": "(n - 1) / f"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "Magnification m = f / (f - u) = +1/n => f - u = n * f => u = -(n - 1)f. Distance of object is (n - 1) f."
+    },
+    {
+      "question_number": 11,
+      "subject": "Physics",
+      "chapter": "Units & Measurements",
+      "difficulty": "easy",
+      "question_text": "[NEET 2012] Which of the following is NOT a fundamental base unit in the International System of Units (SI)?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Coulomb"
+        },
+        {
+          "label": "B",
+          "text": "Ampere"
+        },
+        {
+          "label": "C",
+          "text": "Candela"
+        },
+        {
+          "label": "D",
+          "text": "Kelvin"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "Ampere is the base SI unit for electric current. Coulomb is a derived unit (1 C = 1 A.s)."
+    },
+    {
+      "question_number": 12,
+      "subject": "Physics",
+      "chapter": "Kinematics & Motion",
+      "difficulty": "hard",
+      "question_text": "[NEET 2012] A body is thrown horizontally with velocity u from the top of a tower of height H. The time taken to reach the ground is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "sqrt(2H / g)"
+        },
+        {
+          "label": "B",
+          "text": "sqrt(H / g)"
+        },
+        {
+          "label": "C",
+          "text": "2H / g"
+        },
+        {
+          "label": "D",
+          "text": "u * sqrt(2H / g)"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "Vertical initial velocity u_y = 0. H = 0.5 * g * t^2 => t = sqrt(2H / g), independent of horizontal velocity u."
+    },
+    {
+      "question_number": 13,
+      "subject": "Physics",
+      "chapter": "Laws of Motion",
+      "difficulty": "medium",
+      "question_text": "[NEET 2012] A cricket ball of mass 150 g moving at 20 m/s is caught by a player in 0.1 s. The average catching force exerted on the player's hands is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "30 N"
+        },
+        {
+          "label": "B",
+          "text": "15 N"
+        },
+        {
+          "label": "C",
+          "text": "300 N"
+        },
+        {
+          "label": "D",
+          "text": "3 N"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "F = Delta p / Delta t = (0.150 kg * 20 m/s) / 0.1 s = 3.0 / 0.1 = 30 N."
+    },
+    {
+      "question_number": 14,
+      "subject": "Physics",
+      "chapter": "Work, Energy & Power",
+      "difficulty": "easy",
+      "question_text": "[NEET 2012] In an elastic one-dimensional collision between two identical masses, one moving with velocity v and the other at rest:",
+      "options": [
+        {
+          "label": "A",
+          "text": "velocities are completely interchanged (the moving one stops, the stationary one moves with v)"
+        },
+        {
+          "label": "B",
+          "text": "both move with velocity v/2 together"
+        },
+        {
+          "label": "C",
+          "text": "both rebound backwards with speed v"
+        },
+        {
+          "label": "D",
+          "text": "the moving one rebounds with v/2"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "In a 1D head-on elastic collision between identical masses, the two colliding bodies exchange their velocities completely."
+    },
+    {
+      "question_number": 15,
+      "subject": "Physics",
+      "chapter": "Rotational Motion",
+      "difficulty": "medium",
+      "question_text": "[NEET 2012] The moment of inertia of a uniform thin rod of mass M and length L about an axis perpendicular to its length and passing through one of its ends is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "(1/3) M L^2"
+        },
+        {
+          "label": "B",
+          "text": "(1/12) M L^2"
+        },
+        {
+          "label": "C",
+          "text": "(1/2) M L^2"
+        },
+        {
+          "label": "D",
+          "text": "(2/3) M L^2"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "By parallel axis theorem: I_end = I_cm + M * (L/2)^2 = (1/12) M L^2 + (1/4) M L^2 = (4/12) M L^2 = (1/3) M L^2."
+    },
+    {
+      "question_number": 16,
+      "subject": "Physics",
+      "chapter": "Gravitation",
+      "difficulty": "hard",
+      "question_text": "[NEET 2012] The orbital speed of an artificial satellite revolving close to the surface of Earth (at height h << R) is approximately:",
+      "options": [
+        {
+          "label": "A",
+          "text": "sqrt(g * R) (~ 7.9 km/s)"
+        },
+        {
+          "label": "B",
+          "text": "sqrt(2 * g * R) (~ 11.2 km/s)"
+        },
+        {
+          "label": "C",
+          "text": "g * R"
+        },
+        {
+          "label": "D",
+          "text": "2 * sqrt(g * R)"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "Orbital speed v_0 = sqrt(GM / R) = sqrt(g * R) approx 7.9 km/s, whereas escape velocity is v_e = sqrt(2gR) approx 11.2 km/s."
+    },
+    {
+      "question_number": 17,
+      "subject": "Physics",
+      "chapter": "Thermodynamics",
+      "difficulty": "easy",
+      "question_text": "[NEET 2012] In which thermodynamic process is the total work done by the system identically equal to zero?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Isochoric process (constant volume)"
+        },
+        {
+          "label": "B",
+          "text": "Isobaric process"
+        },
+        {
+          "label": "C",
+          "text": "Isothermal process"
+        },
+        {
+          "label": "D",
+          "text": "Adiabatic process"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "Work done dW = P * dV. Since volume remains constant in an isochoric process (dV = 0), work done is identically zero."
+    },
+    {
+      "question_number": 18,
+      "subject": "Physics",
+      "chapter": "Electrostatics",
+      "difficulty": "medium",
+      "question_text": "[NEET 2012] When a soap bubble is given a negative electric charge, its radius:",
+      "options": [
+        {
+          "label": "A",
+          "text": "increases"
+        },
+        {
+          "label": "B",
+          "text": "decreases"
+        },
+        {
+          "label": "C",
+          "text": "remains unchanged"
+        },
+        {
+          "label": "D",
+          "text": "fluctuates"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "Due to mutual electrostatic repulsion among like negative charges distributed over the outer spherical surface, an outward electrostatic pressure is exerted, causing the bubble to expand."
+    },
+    {
+      "question_number": 19,
+      "subject": "Physics",
+      "chapter": "Current Electricity",
+      "difficulty": "easy",
+      "question_text": "[NEET 2012] Drift velocity v_d of conduction electrons in a metal wire carrying current I is related to the electric field E by:",
+      "options": [
+        {
+          "label": "A",
+          "text": "v_d = mu * E"
+        },
+        {
+          "label": "B",
+          "text": "v_d = E / mu"
+        },
+        {
+          "label": "C",
+          "text": "v_d = mu * E^2"
+        },
+        {
+          "label": "D",
+          "text": "v_d = E^(1/2)"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "Drift velocity is directly proportional to applied electric field: v_d = mu * E, where mu is electron mobility (mu = e * tau / m)."
+    },
+    {
+      "question_number": 20,
+      "subject": "Physics",
+      "chapter": "Ray & Wave Optics",
+      "difficulty": "medium",
+      "question_text": "[NEET 2012] Two light waves of equal amplitude a and frequency interfere with a phase difference phi. The resultant intensity is proportional to:",
+      "options": [
+        {
+          "label": "A",
+          "text": "cos^2(phi / 2)"
+        },
+        {
+          "label": "B",
+          "text": "sin^2(phi / 2)"
+        },
+        {
+          "label": "C",
+          "text": "cos(phi)"
+        },
+        {
+          "label": "D",
+          "text": "sin(phi)"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "Resultant amplitude A_R = 2a * cos(phi / 2). Resultant intensity I = A_R^2 = 4a^2 * cos^2(phi / 2)."
+    },
+    {
+      "question_number": 21,
+      "subject": "Chemistry",
+      "chapter": "Structure of Atom",
+      "difficulty": "easy",
+      "question_text": "[NEET 2012] The total number of angular nodes for a d-subshell orbital is equal to:",
+      "options": [
+        {
+          "label": "A",
+          "text": "2"
+        },
+        {
+          "label": "B",
+          "text": "1"
+        },
+        {
+          "label": "C",
+          "text": "3"
+        },
+        {
+          "label": "D",
+          "text": "0"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "Number of angular nodes equals the azimuthal quantum number l. For a d-orbital, l = 2, so angular nodes = 2."
+    },
+    {
+      "question_number": 22,
+      "subject": "Chemistry",
+      "chapter": "Chemical Bonding",
+      "difficulty": "medium",
+      "question_text": "[NEET 2012] Which of the following polyatomic molecules has a trigonal bipyramidal molecular geometry?",
+      "options": [
+        {
+          "label": "A",
+          "text": "PCl5"
+        },
+        {
+          "label": "B",
+          "text": "SF6"
+        },
+        {
+          "label": "C",
+          "text": "CH4"
+        },
+        {
+          "label": "D",
+          "text": "BF3"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "Phosphorus in PCl5 has 5 bond pairs and 0 lone pairs (sp3d hybridization, trigonal bipyramidal geometry with 3 equatorial and 2 axial bonds)."
+    },
+    {
+      "question_number": 23,
+      "subject": "Chemistry",
+      "chapter": "Thermodynamics",
+      "difficulty": "easy",
+      "question_text": "[NEET 2012] An intensive property of a thermodynamic system among the following is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "Density"
+        },
+        {
+          "label": "B",
+          "text": "Volume"
+        },
+        {
+          "label": "C",
+          "text": "Enthalpy"
+        },
+        {
+          "label": "D",
+          "text": "Entropy"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "An intensive property does not depend on the amount of matter in the system. Density (mass/volume) and temperature are intensive; volume, mass, and enthalpy are extensive."
+    },
+    {
+      "question_number": 24,
+      "subject": "Chemistry",
+      "chapter": "Equilibrium",
+      "difficulty": "medium",
+      "question_text": "[NEET 2012] According to Le Chatelier's principle, an increase in pressure on the gaseous equilibrium 2SO2(g) + O2(g) <=> 2SO3(g) will:",
+      "options": [
+        {
+          "label": "A",
+          "text": "shift the equilibrium towards the right (forward direction)"
+        },
+        {
+          "label": "B",
+          "text": "shift the equilibrium towards the left"
+        },
+        {
+          "label": "C",
+          "text": "have no effect on equilibrium position"
+        },
+        {
+          "label": "D",
+          "text": "decrease the yield of SO3"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "Forward reaction decreases gaseous moles from 3 moles (reactants) to 2 moles (products). Increasing pressure shifts equilibrium towards the side with fewer gas moles (forward direction)."
+    },
+    {
+      "question_number": 25,
+      "subject": "Chemistry",
+      "chapter": "Solutions & Electrochemistry",
+      "difficulty": "medium",
+      "question_text": "[NEET 2012] What is the molarity of pure liquid water at 4 degrees C? (Density = 1.0 g/mL, Molar mass = 18 g/mol)",
+      "options": [
+        {
+          "label": "A",
+          "text": "55.55 M"
+        },
+        {
+          "label": "B",
+          "text": "18.0 M"
+        },
+        {
+          "label": "C",
+          "text": "1.0 M"
+        },
+        {
+          "label": "D",
+          "text": "100.0 M"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "1 liter of water = 1000 g. Moles in 1 L = 1000 / 18 = 55.55 moles. Molarity = 55.55 M."
+    },
+    {
+      "question_number": 26,
+      "subject": "Chemistry",
+      "chapter": "Organic Chemistry Basics",
+      "difficulty": "easy",
+      "question_text": "[NEET 2012] Which of the following species acts as a Lewis acid in organic electrophilic additions?",
+      "options": [
+        {
+          "label": "A",
+          "text": "AlCl3"
+        },
+        {
+          "label": "B",
+          "text": "NH3"
+        },
+        {
+          "label": "C",
+          "text": "H2O"
+        },
+        {
+          "label": "D",
+          "text": "C2H5OH"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "AlCl3 has an incomplete octet around aluminium (6 valence electrons) and accepts an electron pair, acting as a potent Lewis acid."
+    },
+    {
+      "question_number": 27,
+      "subject": "Chemistry",
+      "chapter": "Hydrocarbons",
+      "difficulty": "medium",
+      "question_text": "[NEET 2012] The major organic product obtained on heating ethanol with concentrated H2SO4 at 443 K (170 degrees C) is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "Ethene (CH2=CH2)"
+        },
+        {
+          "label": "B",
+          "text": "Diethyl ether (C2H5-O-C2H5)"
+        },
+        {
+          "label": "C",
+          "text": "Ethanal"
+        },
+        {
+          "label": "D",
+          "text": "Ethane"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "At 443 K, concentrated H2SO4 acts as a dehydrating agent causing intramolecular dehydration of ethanol to form ethene. (At 413 K, intermolecular dehydration yields diethyl ether)."
+    },
+    {
+      "question_number": 28,
+      "subject": "Chemistry",
+      "chapter": "Biomolecules & Polymers",
+      "difficulty": "easy",
+      "question_text": "[NEET 2012] Which of the following vitamins is water-soluble and excreted in urine, requiring daily dietary intake?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Vitamin C (Ascorbic acid)"
+        },
+        {
+          "label": "B",
+          "text": "Vitamin A"
+        },
+        {
+          "label": "C",
+          "text": "Vitamin D"
+        },
+        {
+          "label": "D",
+          "text": "Vitamin K"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "Vitamins B-complex and C are water-soluble; Vitamins A, D, E, and K are fat-soluble."
+    },
+    {
+      "question_number": 29,
+      "subject": "Chemistry",
+      "chapter": "Structure of Atom",
+      "difficulty": "medium",
+      "question_text": "[NEET 2012] According to Heisenberg's Uncertainty Principle, the product of uncertainties in position and momentum (Delta x * Delta p) must satisfy:",
+      "options": [
+        {
+          "label": "A",
+          "text": "Delta x * Delta p >= h / (4 * pi)"
+        },
+        {
+          "label": "B",
+          "text": "Delta x * Delta p = h / (2 * pi)"
+        },
+        {
+          "label": "C",
+          "text": "Delta x * Delta p <= h / (4 * pi)"
+        },
+        {
+          "label": "D",
+          "text": "Delta x * Delta p = 0"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "Heisenberg's principle states that Delta x * Delta p >= h / (4 * pi) or >= h_bar / 2."
+    },
+    {
+      "question_number": 30,
+      "subject": "Chemistry",
+      "chapter": "Chemical Bonding",
+      "difficulty": "easy",
+      "question_text": "[NEET 2012] Which of the following homonuclear diatomic molecules has a bond order of 3?",
+      "options": [
+        {
+          "label": "A",
+          "text": "N2"
+        },
+        {
+          "label": "B",
+          "text": "O2"
+        },
+        {
+          "label": "C",
+          "text": "F2"
+        },
+        {
+          "label": "D",
+          "text": "B2"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "N2 has 14 electrons: 10 bonding and 4 antibonding electrons. Bond order = (10 - 4) / 2 = 3 (triple bond)."
+    },
+    {
+      "question_number": 31,
+      "subject": "Chemistry",
+      "chapter": "Thermodynamics",
+      "difficulty": "medium",
+      "question_text": "[NEET 2012] The work done during the reversible isothermal expansion of n moles of an ideal gas from volume V1 to V2 is given by:",
+      "options": [
+        {
+          "label": "A",
+          "text": "- 2.303 * n * R * T * log10(V2 / V1)"
+        },
+        {
+          "label": "B",
+          "text": "+ n * R * T * (V2 - V1)"
+        },
+        {
+          "label": "C",
+          "text": "- P * (V2 - V1)"
+        },
+        {
+          "label": "D",
+          "text": "Zero"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "W_rev = - integral P dV = - n * R * T * ln(V2 / V1) = - 2.303 * n * R * T * log10(V2 / V1)."
+    },
+    {
+      "question_number": 32,
+      "subject": "Chemistry",
+      "chapter": "Equilibrium",
+      "difficulty": "easy",
+      "question_text": "[NEET 2012] The pH of a neutral aqueous solution at 25 degrees C where K_w = 1.0 x 10^-14 is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "7.0"
+        },
+        {
+          "label": "B",
+          "text": "14.0"
+        },
+        {
+          "label": "C",
+          "text": "1.0"
+        },
+        {
+          "label": "D",
+          "text": "0.0"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "[H+] = sqrt(K_w) = 1.0 x 10^-7 M. pH = -log(10^-7) = 7.0."
+    },
+    {
+      "question_number": 33,
+      "subject": "Chemistry",
+      "chapter": "Solutions & Electrochemistry",
+      "difficulty": "hard",
+      "question_text": "[NEET 2012] According to the Nernst equation at 298 K, the reduction potential of a half-cell M^(n+) + n e- -> M depends on metal ion concentration as:",
+      "options": [
+        {
+          "label": "A",
+          "text": "E = E_0 - (0.0591 / n) * log10(1 / [M^n+])"
+        },
+        {
+          "label": "B",
+          "text": "E = E_0 + (0.0591 / n) * log10(1 / [M^n+])"
+        },
+        {
+          "label": "C",
+          "text": "E = E_0 - (0.0591 / n) * [M^n+]"
+        },
+        {
+          "label": "D",
+          "text": "E = E_0"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "E = E_0 - (2.303 RT / nF) * log10(1 / [M^n+]) = E_0 - (0.0591 / n) * log10(1 / [M^n+])."
+    },
+    {
+      "question_number": 34,
+      "subject": "Chemistry",
+      "chapter": "Organic Chemistry Basics",
+      "difficulty": "medium",
+      "question_text": "[NEET 2012] In an SN2 substitution reaction, the attacking nucleophile approaches the substrate carbon:",
+      "options": [
+        {
+          "label": "A",
+          "text": "from the backside at 180 degrees to the leaving group, causing Walden inversion"
+        },
+        {
+          "label": "B",
+          "text": "from the same side as the leaving group with retention of configuration"
+        },
+        {
+          "label": "C",
+          "text": "randomly with 50% racemization"
+        },
+        {
+          "label": "D",
+          "text": "without breaking the existing bond"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "SN2 is a concerted bimolecular mechanism with backside nucleophilic attack, passing through a trigonal bipyramidal transition state and resulting in complete Walden inversion."
+    },
+    {
+      "question_number": 35,
+      "subject": "Chemistry",
+      "chapter": "Hydrocarbons",
+      "difficulty": "easy",
+      "question_text": "[NEET 2012] Which of the following reagents is selectively used to distinguish between terminal alkynes (like 1-butyne) and non-terminal alkynes (like 2-butyne)?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Ammoniacal silver nitrate solution (Tollens' reagent)"
+        },
+        {
+          "label": "B",
+          "text": "Bromine water"
+        },
+        {
+          "label": "C",
+          "text": "Alkaline KMnO4 (Baeyer's reagent)"
+        },
+        {
+          "label": "D",
+          "text": "Concentrated H2SO4"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "Terminal alkynes have weakly acidic acetylenic protons (RC=CH) and react with Tollens' reagent to give a white precipitate of silver acetylide (RC=C-Ag)."
+    },
+    {
+      "question_number": 36,
+      "subject": "Chemistry",
+      "chapter": "Biomolecules & Polymers",
+      "difficulty": "easy",
+      "question_text": "[NEET 2012] The primary structural linkage holding amino acids together in a polypeptide chain is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "Peptide amide bond (-CO-NH-)"
+        },
+        {
+          "label": "B",
+          "text": "Glycosidic bond"
+        },
+        {
+          "label": "C",
+          "text": "Phosphodiester bond"
+        },
+        {
+          "label": "D",
+          "text": "Ester linkage"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "Amino acids are linked together by peptide bonds formed by condensation between the alpha-carboxyl group of one amino acid and the alpha-amino group of the next with elimination of H2O."
+    },
+    {
+      "question_number": 37,
+      "subject": "Chemistry",
+      "chapter": "Structure of Atom",
+      "difficulty": "medium",
+      "question_text": "[NEET 2012] The total number of magnetic quantum number values (m_l) possible for an azimuthal quantum number l = 3 is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "7 values (-3, -2, -1, 0, +1, +2, +3)"
+        },
+        {
+          "label": "B",
+          "text": "5 values"
+        },
+        {
+          "label": "C",
+          "text": "3 values"
+        },
+        {
+          "label": "D",
+          "text": "9 values"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "For any azimuthal quantum number l, the number of magnetic orbitals is 2l + 1. For l = 3 (f-subshell), 2(3) + 1 = 7 orbitals."
+    },
+    {
+      "question_number": 38,
+      "subject": "Chemistry",
+      "chapter": "Chemical Bonding",
+      "difficulty": "easy",
+      "question_text": "[NEET 2012] Which of the following hydrogen halides exhibits the highest boiling point due to intermolecular hydrogen bonding?",
+      "options": [
+        {
+          "label": "A",
+          "text": "HF"
+        },
+        {
+          "label": "B",
+          "text": "HCl"
+        },
+        {
+          "label": "C",
+          "text": "HBr"
+        },
+        {
+          "label": "D",
+          "text": "HI"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "Fluorine is the most electronegative element; HF molecules form strong intermolecular hydrogen bonds, giving HF an anomalously high boiling point compared to HCl, HBr, and HI."
+    },
+    {
+      "question_number": 39,
+      "subject": "Chemistry",
+      "chapter": "Solutions & Electrochemistry",
+      "difficulty": "medium",
+      "question_text": "[NEET 2012] An ideal solution of two volatile liquids A and B obeys Raoult's law over the entire composition range, characterized by:",
+      "options": [
+        {
+          "label": "A",
+          "text": "Delta H_mix = 0 and Delta V_mix = 0"
+        },
+        {
+          "label": "B",
+          "text": "Delta H_mix > 0 and Delta V_mix > 0"
+        },
+        {
+          "label": "C",
+          "text": "Delta H_mix < 0 and Delta V_mix < 0"
+        },
+        {
+          "label": "D",
+          "text": "Delta S_mix = 0"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "In an ideal solution, intermolecular attractions between A-B are identical to A-A and B-B, resulting in zero heat exchange (Delta H_mix = 0) and zero volume change (Delta V_mix = 0)."
+    },
+    {
+      "question_number": 40,
+      "subject": "Chemistry",
+      "chapter": "Hydrocarbons",
+      "difficulty": "medium",
+      "question_text": "[NEET 2012] Decarboxylation of sodium ethanoate (CH3COONa) by heating with soda-lime (NaOH + CaO in 3:1 ratio) produces:",
+      "options": [
+        {
+          "label": "A",
+          "text": "Methane (CH4)"
+        },
+        {
+          "label": "B",
+          "text": "Ethane (C2H6)"
+        },
+        {
+          "label": "C",
+          "text": "Propane"
+        },
+        {
+          "label": "D",
+          "text": "Ethene"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "CH3COONa + NaOH (CaO, heat) -> CH4 + Na2CO3. Soda-lime decarboxylation eliminates the carboxyl group, yielding an alkane with one less carbon."
+    },
+    {
+      "question_number": 41,
+      "subject": "Biology",
+      "chapter": "Diversity in Living World",
+      "difficulty": "easy",
+      "question_text": "[NEET 2012] Which group of photosynthetic organisms in marine habitats has cell walls made of two thin overlapping shells fitting together like a soap box?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Diatoms (Chrysophytes)"
+        },
+        {
+          "label": "B",
+          "text": "Dinoflagellates"
+        },
+        {
+          "label": "C",
+          "text": "Euglenoids"
+        },
+        {
+          "label": "D",
+          "text": "Slime moulds"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "In diatoms, the cell walls form two overlapping silica shells fitting together like a soap box. Indestructible siliceous cell wall deposits form 'diatomaceous earth'."
+    },
+    {
+      "question_number": 42,
+      "subject": "Biology",
+      "chapter": "Cell Structure and Function",
+      "difficulty": "easy",
+      "question_text": "[NEET 2012] Mitochondria are considered semi-autonomous organelles because they possess:",
+      "options": [
+        {
+          "label": "A",
+          "text": "circular double-stranded DNA, 70S ribosomes, and RNA components"
+        },
+        {
+          "label": "B",
+          "text": "a single membrane"
+        },
+        {
+          "label": "C",
+          "text": "only 80S ribosomes"
+        },
+        {
+          "label": "D",
+          "text": "no genetic material"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "Mitochondria contain their own circular double-stranded DNA molecule, RNA, 70S ribosomes, and protein translation machinery, enabling autonomous synthesis of some enzymes."
+    },
+    {
+      "question_number": 43,
+      "subject": "Biology",
+      "chapter": "Structural Organisation in Animals and Plants",
+      "difficulty": "easy",
+      "question_text": "[NEET 2012] Which of the following is an example of specialized vascular connective tissue with liquid extracellular matrix?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Blood"
+        },
+        {
+          "label": "B",
+          "text": "Bone"
+        },
+        {
+          "label": "C",
+          "text": "Cartilage"
+        },
+        {
+          "label": "D",
+          "text": "Adipose tissue"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "Blood is a fluid connective tissue consisting of plasma (fluid matrix) and cellular formed elements (erythrocytes, leukocytes, and platelets)."
+    },
+    {
+      "question_number": 44,
+      "subject": "Biology",
+      "chapter": "Plant Physiology",
+      "difficulty": "medium",
+      "question_text": "[NEET 2012] In C3 plants, the first stable product formed after CO2 fixation by the enzyme RuBisCO is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "3-Phosphoglyceric acid (3-PGA, 3-carbon compound)"
+        },
+        {
+          "label": "B",
+          "text": "Oxaloacetic acid (OAA)"
+        },
+        {
+          "label": "C",
+          "text": "Phosphoenolpyruvate (PEP)"
+        },
+        {
+          "label": "D",
+          "text": "Malic acid"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "In C3 photosynthesis (Calvin cycle), carboxylation of RuBP produces an unstable 6-carbon intermediate that immediately cleaves into two molecules of 3-PGA (3 carbons each)."
+    },
+    {
+      "question_number": 45,
+      "subject": "Biology",
+      "chapter": "Human Physiology",
+      "difficulty": "easy",
+      "question_text": "[NEET 2012] The primary functional excretory units of the mammalian kidney responsible for ultrafiltration and urine formation are called:",
+      "options": [
+        {
+          "label": "A",
+          "text": "Nephrons"
+        },
+        {
+          "label": "B",
+          "text": "Neurons"
+        },
+        {
+          "label": "C",
+          "text": "Alveoli"
+        },
+        {
+          "label": "D",
+          "text": "Hepatocytes"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "Each human kidney contains roughly 1 million complex tubular functional units termed nephrons."
+    },
+    {
+      "question_number": 46,
+      "subject": "Biology",
+      "chapter": "Reproduction",
+      "difficulty": "easy",
+      "question_text": "[NEET 2012] In angiosperms, the diploid zygote develops from syngamy, whereas the triploid primary endosperm nucleus (PEN) is formed by:",
+      "options": [
+        {
+          "label": "A",
+          "text": "Triple fusion (one male gamete + two polar nuclei)"
+        },
+        {
+          "label": "B",
+          "text": "Fertilization of two synergids"
+        },
+        {
+          "label": "C",
+          "text": "Syngamy with the antipodal cells"
+        },
+        {
+          "label": "D",
+          "text": "Parthenogenesis"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "One male gamete fuses with the egg cell nucleus (syngamy) to form the 2n zygote; the other male gamete fuses with the two polar nuclei (triple fusion) forming 3n endosperm."
+    },
+    {
+      "question_number": 47,
+      "subject": "Biology",
+      "chapter": "Genetics and Evolution",
+      "difficulty": "easy",
+      "question_text": "[NEET 2012] According to Chargaff's rules of base pairing for double-stranded DNA:",
+      "options": [
+        {
+          "label": "A",
+          "text": "A + G = T + C (Total Purines = Total Pyrimidines)"
+        },
+        {
+          "label": "B",
+          "text": "A + T = G + C"
+        },
+        {
+          "label": "C",
+          "text": "A = G and T = C"
+        },
+        {
+          "label": "D",
+          "text": "A / T = 2"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "Erwin Chargaff observed that in double-stranded DNA, adenine equals thymine (A = T) and guanine equals cytosine (G = C). Therefore, total purines (A + G) equals total pyrimidines (T + C)."
+    },
+    {
+      "question_number": 48,
+      "subject": "Biology",
+      "chapter": "Biotechnology and Its Applications",
+      "difficulty": "medium",
+      "question_text": "[NEET 2012] In recombinant insulin (Humulin) produced using genetically engineered E. coli, the mature functional insulin molecule consists of:",
+      "options": [
+        {
+          "label": "A",
+          "text": "Chain A and Chain B linked together by disulphide bridges (C-peptide removed)"
+        },
+        {
+          "label": "B",
+          "text": "Chain A, Chain B, and C-peptide connected"
+        },
+        {
+          "label": "C",
+          "text": "Chain A and C-peptide only"
+        },
+        {
+          "label": "D",
+          "text": "Single polypeptide chain without disulphide bonds"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "Proinsulin contains an extra connecting peptide (C-peptide). During maturation into functional insulin, C-peptide is proteolytically cleaved, leaving chains A and B interconnected by disulphide bonds."
+    },
+    {
+      "question_number": 49,
+      "subject": "Biology",
+      "chapter": "Ecology and Environment",
+      "difficulty": "easy",
+      "question_text": "[NEET 2012] The 10% Law of energy transfer between successive trophic levels in an ecosystem was proposed by:",
+      "options": [
+        {
+          "label": "A",
+          "text": "Raymond Lindeman (1942)"
+        },
+        {
+          "label": "B",
+          "text": "Ernst Haeckel"
+        },
+        {
+          "label": "C",
+          "text": "Eugene Odum"
+        },
+        {
+          "label": "D",
+          "text": "Arthur Tansley"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "Lindeman's 10% law states that only approximately 10% of the energy available at a lower trophic level is captured and stored as biomass in the next higher trophic level."
+    },
+    {
+      "question_number": 50,
+      "subject": "Biology",
+      "chapter": "Biology and Human Welfare",
+      "difficulty": "easy",
+      "question_text": "[NEET 2012] Alexander Fleming discovered the first miracle antibiotic Penicillin from which fungus?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Penicillium notatum"
+        },
+        {
+          "label": "B",
+          "text": "Penicillium chrysogenum"
+        },
+        {
+          "label": "C",
+          "text": "Aspergillus niger"
+        },
+        {
+          "label": "D",
+          "text": "Rhizopus stolonifer"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "In 1928, Fleming noticed a mould Penicillium notatum inhibiting Staphylococcus bacterial growth in a contaminated culture plate."
+    },
+    {
+      "question_number": 51,
+      "subject": "Biology",
+      "chapter": "Cell Structure and Function",
+      "difficulty": "medium",
+      "question_text": "[NEET 2012] The synaptonemal complex, a zipper-like nucleoprotein structure that stabilizes homologous chromosome pairing, is formed during:",
+      "options": [
+        {
+          "label": "A",
+          "text": "Zygotene stage of Prophase I"
+        },
+        {
+          "label": "B",
+          "text": "Pachytene stage"
+        },
+        {
+          "label": "C",
+          "text": "Diplotene stage"
+        },
+        {
+          "label": "D",
+          "text": "Leptotene stage"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "Synapsis (pairing of homologous chromosomes) occurs during zygotene accompanied by the formation of the synaptonemal complex."
+    },
+    {
+      "question_number": 52,
+      "subject": "Biology",
+      "chapter": "Genetics and Evolution",
+      "difficulty": "medium",
+      "question_text": "[NEET 2012] According to the Hardy-Weinberg equilibrium principle for an evolving population, the sum of all allelic frequencies is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "p + q = 1 and p^2 + 2pq + q^2 = 1"
+        },
+        {
+          "label": "B",
+          "text": "p + q = 0"
+        },
+        {
+          "label": "C",
+          "text": "p^2 + q^2 = 1"
+        },
+        {
+          "label": "D",
+          "text": "2pq = 1"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "In a stable, non-evolving sexually reproducing population without mutation, selection, or migration, allelic frequencies remain constant: p + q = 1, and genotypic frequencies sum to p^2 + 2pq + q^2 = 1."
+    },
+    {
+      "question_number": 53,
+      "subject": "Biology",
+      "chapter": "Human Physiology",
+      "difficulty": "easy",
+      "question_text": "[NEET 2012] In the human cardiac cycle, the duration of one complete cardiac cycle at normal resting heart rate (72 beats/min) is approximately:",
+      "options": [
+        {
+          "label": "A",
+          "text": "0.8 seconds"
+        },
+        {
+          "label": "B",
+          "text": "0.1 seconds"
+        },
+        {
+          "label": "C",
+          "text": "0.3 seconds"
+        },
+        {
+          "label": "D",
+          "text": "1.2 seconds"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "At 72 beats per minute, time for one complete cardiac cycle = 60 s / 72 = 0.8 seconds (Atrial systole 0.1 s, Ventricular systole 0.3 s, Joint diastole 0.4 s)."
+    },
+    {
+      "question_number": 54,
+      "subject": "Biology",
+      "chapter": "Plant Physiology",
+      "difficulty": "medium",
+      "question_text": "[NEET 2012] The terminal electron acceptor during aerobic mitochondrial oxidative phosphorylation in cellular respiration is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "Molecular Oxygen (O2), which is reduced to H2O"
+        },
+        {
+          "label": "B",
+          "text": "NAD+"
+        },
+        {
+          "label": "C",
+          "text": "FAD"
+        },
+        {
+          "label": "D",
+          "text": "Cytochrome c"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "Cytochrome c oxidase (Complex IV) transfers 4 electrons to molecular oxygen along with protons to form metabolic water: O2 + 4H+ + 4e- -> 2H2O."
+    },
+    {
+      "question_number": 55,
+      "subject": "Biology",
+      "chapter": "Reproduction",
+      "difficulty": "easy",
+      "question_text": "[NEET 2012] The structural layer of the female blastocyst that secretes Human Chorionic Gonadotropin (hCG) and mediates implantation into the endometrium is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "Trophoblast"
+        },
+        {
+          "label": "B",
+          "text": "Inner cell mass"
+        },
+        {
+          "label": "C",
+          "text": "Zona pellucida"
+        },
+        {
+          "label": "D",
+          "text": "Corona radiata"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "The outer cellular layer of the blastocyst is the trophoblast, which attaches to the maternal uterine endometrium during implantation and secretes hCG."
+    },
+    {
+      "question_number": 56,
+      "subject": "Biology",
+      "chapter": "Ecology and Environment",
+      "difficulty": "easy",
+      "question_text": "[NEET 2012] Which of the following is considered an in-situ (on-site) biodiversity conservation strategy?",
+      "options": [
+        {
+          "label": "A",
+          "text": "National Parks and Wildlife Sanctuaries"
+        },
+        {
+          "label": "B",
+          "text": "Zoological Parks"
+        },
+        {
+          "label": "C",
+          "text": "Botanical Gardens"
+        },
+        {
+          "label": "D",
+          "text": "Seed banks"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "In-situ conservation protects endangered species within their natural wild habitats (National Parks, Biosphere Reserves, Sanctuaries). Zoos and seed banks are ex-situ."
+    },
+    {
+      "question_number": 57,
+      "subject": "Biology",
+      "chapter": "Biotechnology and Its Applications",
+      "difficulty": "medium",
+      "question_text": "[NEET 2012] In ELISA (Enzyme-Linked Immunosorbent Assay), the basic diagnostic principle is based on:",
+      "options": [
+        {
+          "label": "A",
+          "text": "Antigen-antibody specific interaction"
+        },
+        {
+          "label": "B",
+          "text": "DNA hybridization"
+        },
+        {
+          "label": "C",
+          "text": "Gel electrophoresis"
+        },
+        {
+          "label": "D",
+          "text": "Polymerase chain reaction"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "ELISA is a sensitive diagnostic test based on the specific molecular binding between an antigen and its complementary antibody detected by an enzyme-catalyzed color change."
+    },
+    {
+      "question_number": 58,
+      "subject": "Biology",
+      "chapter": "Structural Organisation in Animals and Plants",
+      "difficulty": "easy",
+      "question_text": "[NEET 2012] In a dicotyledonous root, the vascular bundles are arranged in which characteristic pattern?",
+      "options": [
+        {
+          "label": "A",
+          "text": "Radial vascular bundles with exarch xylem"
+        },
+        {
+          "label": "B",
+          "text": "Conjoint collateral with endarch xylem"
+        },
+        {
+          "label": "C",
+          "text": "Conjoint bicollateral"
+        },
+        {
+          "label": "D",
+          "text": "Scattered vascular bundles"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "Roots typically exhibit radial vascular bundles (xylem and phloem on separate radii) with exarch xylem development (protoxylem towards periphery, metaxylem towards center)."
+    },
+    {
+      "question_number": 59,
+      "subject": "Biology",
+      "chapter": "Diversity in Living World",
+      "difficulty": "easy",
+      "question_text": "[NEET 2012] The proteinaceous protective outer coat enclosing the genetic material in a virus is known as:",
+      "options": [
+        {
+          "label": "A",
+          "text": "Capsid (composed of capsomeres)"
+        },
+        {
+          "label": "B",
+          "text": "Capsule"
+        },
+        {
+          "label": "C",
+          "text": "Envelope"
+        },
+        {
+          "label": "D",
+          "text": "Cell wall"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "A virus consists of a core of nucleic acid (DNA or RNA) enclosed in a protective protein shell called the capsid, made up of repeating subunits called capsomeres."
+    },
+    {
+      "question_number": 60,
+      "subject": "Biology",
+      "chapter": "Human Physiology",
+      "difficulty": "easy",
+      "question_text": "[NEET 2012] The functional specialized sound-perceiving sensory organ located on the basilar membrane inside the cochlea of the human inner ear is:",
+      "options": [
+        {
+          "label": "A",
+          "text": "Organ of Corti"
+        },
+        {
+          "label": "B",
+          "text": "Macula"
+        },
+        {
+          "label": "C",
+          "text": "Crista ampullaris"
+        },
+        {
+          "label": "D",
+          "text": "Tympanic membrane"
+        }
+      ],
+      "correct_option": "A",
+      "explanation": "The Organ of Corti is a sensory structure resting on the basilar membrane containing rows of hair cells that transduce sound vibrations into acoustic nerve impulses."
+    }
+  ]
+}

@@ -82,7 +82,7 @@ const styles = StyleSheet.create({
     gap: 1,
   },
   wordmarkText: {
-    fontFamily: 'Georgia',
+    fontFamily: 'Outfit-Bold',
     fontSize: 20,
     fontWeight: '700',
     color: '#FFFFFF',

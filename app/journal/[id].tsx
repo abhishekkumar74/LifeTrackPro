@@ -416,15 +416,6 @@ export default function CozyJournalDetailPage(): React.JSX.Element {
 
   const wordCount = content.trim() ? content.trim().split(/\s+/).length : 0;
 
-  const MOOD_OPTIONS = [
-    { value: 1, emoji: '😔', label: 'Low', phrase: 'Heavy & Low' },
-    { value: 2, emoji: '😐', label: 'Flat', phrase: 'Calm & Neutral' },
-    { value: 3, emoji: '🙂', label: 'Good', phrase: 'Good & Steady' },
-    { value: 4, emoji: '😄', label: 'Bright', phrase: 'Bright & Upbeat' },
-    { value: 5, emoji: '🤩', label: 'Radiant', phrase: 'Radiant & Grateful' },
-  ];
-  const activeMoodObj = MOOD_OPTIONS.find((m) => m.value === mood) || MOOD_OPTIONS[2];
-
   if (!isNew && entryLoading) {
     return (
       <View style={styles.centerContainer}>
@@ -524,6 +515,7 @@ export default function CozyJournalDetailPage(): React.JSX.Element {
                   value={content}
                   onChangeText={handleContentChange}
                   multiline
+                  scrollEnabled={false}
                   textAlignVertical="top"
                   editable={isToday}
                 />
@@ -594,51 +586,7 @@ export default function CozyJournalDetailPage(): React.JSX.Element {
 
               {/* PROMPTS IN LUXURY STATIONERY CARDS */}
               <View style={styles.promptsContainer}>
-                {/* 1. MOOD CHECK-IN */}
-                <View style={styles.promptCard}>
-                  <View style={styles.promptHeaderRow}>
-                    <View style={styles.promptHeaderLeft}>
-                      <Text style={styles.promptLabel}>How was today, really?</Text>
-                      <Text style={styles.promptSub}>MOOD CHECK-IN</Text>
-                    </View>
-                    <View style={styles.activeMoodBadge}>
-                      <Text style={styles.activeMoodBadgeEmoji}>{activeMoodObj.emoji}</Text>
-                      <Text style={styles.activeMoodBadgeText}>{activeMoodObj.label}</Text>
-                    </View>
-                  </View>
-
-                  <View style={styles.moodSelectRow}>
-                    {MOOD_OPTIONS.map((opt) => {
-                      const isActive = mood === opt.value;
-                      return (
-                        <TouchableOpacity
-                          key={opt.value}
-                          style={[styles.moodOpt, isActive && styles.moodOptActive]}
-                          onPress={() => {
-                            if (!isToday) return;
-                            Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium);
-                            setMood(opt.value);
-                          }}
-                          activeOpacity={isToday ? 0.75 : 1}
-                        >
-                          <Text
-                            style={[styles.moodEmoji, isActive && styles.moodEmojiActive]}
-                          >
-                            {opt.emoji}
-                          </Text>
-                          <Text
-                            style={[styles.moodLabel, isActive && styles.moodLabelActive]}
-                          >
-                            {opt.label}
-                          </Text>
-                          {isActive && <View style={styles.moodActiveDot} />}
-                        </TouchableOpacity>
-                      );
-                    })}
-                  </View>
-                </View>
-
-                {/* 2. HIGHLIGHTS */}
+                {/* 1. HIGHLIGHTS */}
                 <View style={styles.promptCard}>
                   <View style={styles.promptHeaderLeft}>
                     <View style={styles.promptTitleRow}>
@@ -657,7 +605,7 @@ export default function CozyJournalDetailPage(): React.JSX.Element {
                   />
                 </View>
 
-                {/* 3. GRATITUDE - 3 SEPARATE NUMBERED LINES */}
+                {/* 2. GRATITUDE - 3 SEPARATE NUMBERED LINES */}
                 <View style={styles.promptCard}>
                   <View style={styles.promptHeaderLeft}>
                     <Text style={styles.promptLabel}>Three things I'm grateful for</Text>
@@ -975,20 +923,22 @@ const styles = StyleSheet.create({
   },
   writingArea: {
     position: 'relative',
-    marginBottom: 16,
-    backgroundColor: 'rgba(255, 255, 255, 0.35)',
-    borderRadius: 14,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
+    marginBottom: 20,
+    backgroundColor: 'rgba(255, 255, 255, 0.42)',
+    borderRadius: 16,
+    paddingHorizontal: 14,
+    paddingTop: 12,
+    paddingBottom: 10,
     borderWidth: 1,
-    borderColor: 'rgba(173, 138, 84, 0.18)',
+    borderColor: 'rgba(173, 138, 84, 0.22)',
   },
   entryTextArea: {
     fontSize: 17,
     lineHeight: 30,
     color: '#241D17',
-    minHeight: 160,
+    minHeight: 340,
     paddingTop: 4,
+    paddingBottom: 12,
   },
   writingFooterRow: {
     flexDirection: 'row',
@@ -1136,30 +1086,6 @@ const styles = StyleSheet.create({
     textTransform: 'uppercase',
     marginBottom: 6,
   },
-  activeMoodBadge: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 5,
-    backgroundColor: '#FAF5E8',
-    borderWidth: 1,
-    borderColor: '#C5A059',
-    paddingHorizontal: 10,
-    paddingVertical: 4,
-    borderRadius: 12,
-    shadowColor: '#AD8A54',
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.12,
-    shadowRadius: 2,
-    elevation: 1,
-  },
-  activeMoodBadgeEmoji: {
-    fontSize: 13,
-  },
-  activeMoodBadgeText: {
-    fontFamily: 'DMSans-Bold',
-    fontSize: 11,
-    color: '#3F5A44',
-  },
   promptLineInput: {
     fontSize: 15,
     color: '#241F1A',
@@ -1200,65 +1126,6 @@ const styles = StyleSheet.create({
     borderBottomColor: '#D8C69F',
     paddingVertical: 7,
     paddingHorizontal: 2,
-  },
-  moodSelectRow: {
-    flexDirection: 'row',
-    gap: 6,
-    justifyContent: 'space-between',
-    marginTop: 8,
-  },
-  moodOpt: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingVertical: 10,
-    paddingHorizontal: 2,
-    borderRadius: 14,
-    backgroundColor: '#FAF5E8',
-    borderWidth: 1.5,
-    borderColor: 'rgba(184, 150, 98, 0.25)',
-    shadowColor: '#302619',
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.06,
-    shadowRadius: 2,
-    elevation: 1,
-  },
-  moodOptActive: {
-    backgroundColor: '#243C2C',
-    borderColor: '#C5A059',
-    borderWidth: 1.5,
-    shadowColor: '#17271D',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.28,
-    shadowRadius: 6,
-    elevation: 4,
-  },
-  moodEmoji: {
-    fontSize: 22,
-    opacity: 0.7,
-  },
-  moodEmojiActive: {
-    fontSize: 24,
-    opacity: 1,
-    transform: [{ scale: 1.12 }],
-  },
-  moodLabel: {
-    fontFamily: 'DMSans-Medium',
-    fontSize: 10,
-    color: '#7D7160',
-    marginTop: 4,
-  },
-  moodLabelActive: {
-    fontFamily: 'DMSans-Bold',
-    fontSize: 10,
-    color: '#FAF5E8',
-  },
-  moodActiveDot: {
-    width: 4,
-    height: 4,
-    borderRadius: 2,
-    backgroundColor: '#D4AF37',
-    marginTop: 3,
   },
   tagsContainer: {
     flexDirection: 'row',

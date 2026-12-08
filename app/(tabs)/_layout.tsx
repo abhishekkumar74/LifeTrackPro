@@ -4,6 +4,7 @@ import { Tabs } from 'expo-router';
 import { Home, Target, Timer, BookOpen, BarChart2 } from 'lucide-react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { tabScrollRefs, scrollToTop } from '@/lib/utils/tab-scroll';
+import FloatingTabBar from '@/components/FloatingTabBar';
 
 const ACTIVE_COLOR = '#5B4FE8';
 const INACTIVE_COLOR = '#9B9BAF';
@@ -15,6 +16,7 @@ export default function TabLayout(): React.JSX.Element {
 
   return (
     <Tabs
+      tabBar={(p) => <FloatingTabBar {...p} />}
       screenOptions={{
         headerShown: false,
         tabBarActiveTintColor: ACTIVE_COLOR,

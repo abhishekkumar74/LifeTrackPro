@@ -1,0 +1,380 @@
+[
+  {
+    "question_number": 1,
+    "subject": "Quantitative Aptitude",
+    "chapter": "Arithmetic (Percentage, Profit/Loss, SI/CI)",
+    "difficulty": "medium",
+    "question_text": "If the price of petrol is increased by 28%, by what percentage should a consumer decrease his consumption so that expenditure increases by only 8%?",
+    "options": [
+      {
+        "label": "A",
+        "text": "15.625%"
+      },
+      {
+        "label": "B",
+        "text": "12.500%"
+      },
+      {
+        "label": "C",
+        "text": "16.670%"
+      },
+      {
+        "label": "D",
+        "text": "14.280%"
+      }
+    ],
+    "correct_option": "A",
+    "explanation": "Let original price = 100 and consumption = 100. Original Expenditure = 10,000. New price = 128. New desired expenditure = 10,800. New consumption = 10,800 / 128 = 84.375. Reduction in consumption = 100 - 84.375 = 15.625%."
+  },
+  {
+    "question_number": 2,
+    "subject": "Quantitative Aptitude",
+    "chapter": "Algebra & Number System",
+    "difficulty": "easy",
+    "question_text": "What is the largest 4-digit number which is exactly divisible by 15, 18, 21, and 24?",
+    "options": [
+      {
+        "label": "A",
+        "text": "7560"
+      },
+      {
+        "label": "B",
+        "text": "8820"
+      },
+      {
+        "label": "C",
+        "text": "9240"
+      },
+      {
+        "label": "D",
+        "text": "9680"
+      }
+    ],
+    "correct_option": "A",
+    "explanation": "LCM(15, 18, 21, 24) = 2520. The multiples of 2520 are 2520, 5040, 7560, and 10080. Since 10080 is a 5-digit number, the largest 4-digit multiple is 7560."
+  },
+  {
+    "question_number": 3,
+    "subject": "Quantitative Aptitude",
+    "chapter": "Geometry & Mensuration",
+    "difficulty": "medium",
+    "question_text": "In a right-angled triangle ABC right angled at B, if AB = 7 cm and BC = 24 cm, find the radius of its inscribed circle (inradius).",
+    "options": [
+      {
+        "label": "A",
+        "text": "3 cm"
+      },
+      {
+        "label": "B",
+        "text": "4 cm"
+      },
+      {
+        "label": "C",
+        "text": "2.5 cm"
+      },
+      {
+        "label": "D",
+        "text": "3.5 cm"
+      }
+    ],
+    "correct_option": "A",
+    "explanation": "Hypotenuse AC = sqrt(7^2 + 24^2) = sqrt(49 + 576) = sqrt(625) = 25 cm. For a right triangle, inradius r = (a + b - c) / 2 = (7 + 24 - 25) / 2 = 6 / 2 = 3 cm."
+  },
+  {
+    "question_number": 4,
+    "subject": "Quantitative Aptitude",
+    "chapter": "Trigonometry & DI",
+    "difficulty": "easy",
+    "question_text": "If tan(theta) = 3/4, evaluate the expression (1 - cos(theta)) / (1 + cos(theta)).",
+    "options": [
+      {
+        "label": "A",
+        "text": "1/9"
+      },
+      {
+        "label": "B",
+        "text": "1/4"
+      },
+      {
+        "label": "C",
+        "text": "4/9"
+      },
+      {
+        "label": "D",
+        "text": "9/16"
+      }
+    ],
+    "correct_option": "A",
+    "explanation": "Since tan(theta) = 3/4, opposite = 3, adjacent = 4, hypotenuse = 5 => cos(theta) = 4/5. Expression = (1 - 4/5) / (1 + 4/5) = (1/5) / (9/5) = 1/9."
+  },
+  {
+    "question_number": 5,
+    "subject": "General Intelligence & Reasoning",
+    "chapter": "Analogies & Classification",
+    "difficulty": "easy",
+    "question_text": "Select the related letter-cluster from the given options:\nBCD : EFG :: JKL : ?",
+    "options": [
+      {
+        "label": "A",
+        "text": "MNO"
+      },
+      {
+        "label": "B",
+        "text": "MNOP"
+      },
+      {
+        "label": "C",
+        "text": "NOP"
+      },
+      {
+        "label": "D",
+        "text": "OPQ"
+      }
+    ],
+    "correct_option": "A",
+    "explanation": "Each letter is shifted forward by 3: B(+3)=E, C(+3)=F, D(+3)=G. Similarly, J(+3)=M, K(+3)=N, L(+3)=O. Result = MNO."
+  },
+  {
+    "question_number": 6,
+    "subject": "General Intelligence & Reasoning",
+    "chapter": "Series Completion (Number, Letter)",
+    "difficulty": "medium",
+    "question_text": "Find the next number in the following alternating series:\n17, 20, 15, 22, 13, ?",
+    "options": [
+      {
+        "label": "A",
+        "text": "24"
+      },
+      {
+        "label": "B",
+        "text": "26"
+      },
+      {
+        "label": "C",
+        "text": "11"
+      },
+      {
+        "label": "D",
+        "text": "25"
+      }
+    ],
+    "correct_option": "A",
+    "explanation": "This is an alternating series: Series 1 (odd positions): 17, 15, 13 (step -2). Series 2 (even positions): 20, 22, ? (step +2). The next term is 22 + 2 = 24."
+  },
+  {
+    "question_number": 7,
+    "subject": "General Intelligence & Reasoning",
+    "chapter": "Coding-Decoding & Blood Relations",
+    "difficulty": "easy",
+    "question_text": "If 'DELHI' is coded as 73541 and 'CALCUTTA' as 82589662, how will 'CALICUT' be coded in that system?",
+    "options": [
+      {
+        "label": "A",
+        "text": "8251896"
+      },
+      {
+        "label": "B",
+        "text": "8251897"
+      },
+      {
+        "label": "C",
+        "text": "8251966"
+      },
+      {
+        "label": "D",
+        "text": "8521896"
+      }
+    ],
+    "correct_option": "A",
+    "explanation": "By direct correspondence: C=8, A=2, L=5, I=1, C=8, U=9, T=6. Thus, CALICUT = 8251896."
+  },
+  {
+    "question_number": 8,
+    "subject": "English Comprehension",
+    "chapter": "Grammar Rules & Error Spotting",
+    "difficulty": "medium",
+    "question_text": "Identify the part of the sentence containing a grammatical error:\n'One of the boys / who was selected for the team / has not submitted / his medical certificate.'",
+    "options": [
+      {
+        "label": "A",
+        "text": "who was selected for the team"
+      },
+      {
+        "label": "B",
+        "text": "One of the boys"
+      },
+      {
+        "label": "C",
+        "text": "has not submitted"
+      },
+      {
+        "label": "D",
+        "text": "his medical certificate"
+      }
+    ],
+    "correct_option": "A",
+    "explanation": "The relative pronoun 'who' refers back to the plural noun 'boys', so the verb in the relative clause must be plural: 'who were selected for the team'."
+  },
+  {
+    "question_number": 9,
+    "subject": "English Comprehension",
+    "chapter": "Vocabulary & Idioms",
+    "difficulty": "easy",
+    "question_text": "Select the most appropriate synonym of the given word:\nBENEVOLENT",
+    "options": [
+      {
+        "label": "A",
+        "text": "Altruistic"
+      },
+      {
+        "label": "B",
+        "text": "Malevolent"
+      },
+      {
+        "label": "C",
+        "text": "Mercenary"
+      },
+      {
+        "label": "D",
+        "text": "Vengeful"
+      }
+    ],
+    "correct_option": "A",
+    "explanation": "'Benevolent' means well-meaning, kindly, and charitable (Altruistic). Malevolent is its direct antonym."
+  },
+  {
+    "question_number": 10,
+    "subject": "English Comprehension",
+    "chapter": "Vocabulary & Idioms",
+    "difficulty": "easy",
+    "question_text": "Select the meaning of the idiom:\n'To bite the dust'",
+    "options": [
+      {
+        "label": "A",
+        "text": "To suffer defeat or failure"
+      },
+      {
+        "label": "B",
+        "text": "To clean thoroughly"
+      },
+      {
+        "label": "C",
+        "text": "To show immense humility"
+      },
+      {
+        "label": "D",
+        "text": "To be excessively greedy"
+      }
+    ],
+    "correct_option": "A",
+    "explanation": "'To bite the dust' is an idiom meaning to fall in battle, die, or suffer total defeat."
+  },
+  {
+    "question_number": 11,
+    "subject": "General Awareness",
+    "chapter": "History & Polity",
+    "difficulty": "medium",
+    "question_text": "Which Fundamental Rights under the Indian Constitution cannot be suspended even during a National Emergency under Article 352?",
+    "options": [
+      {
+        "label": "A",
+        "text": "Articles 20 and 21"
+      },
+      {
+        "label": "B",
+        "text": "Articles 14 and 19"
+      },
+      {
+        "label": "C",
+        "text": "Articles 19 and 20"
+      },
+      {
+        "label": "D",
+        "text": "Articles 21 and 22"
+      }
+    ],
+    "correct_option": "A",
+    "explanation": "The 44th Constitutional Amendment Act, 1978 provided that Article 20 (Protection in respect of conviction for offences) and Article 21 (Protection of life and personal liberty) cannot be suspended during an Emergency."
+  },
+  {
+    "question_number": 12,
+    "subject": "General Awareness",
+    "chapter": "History & Polity",
+    "difficulty": "easy",
+    "question_text": "Who founded the Mauryan Empire in ancient India with the assistance of Chanakya (Kautilya)?",
+    "options": [
+      {
+        "label": "A",
+        "text": "Chandragupta Maurya"
+      },
+      {
+        "label": "B",
+        "text": "Ashoka the Great"
+      },
+      {
+        "label": "C",
+        "text": "Bindusara"
+      },
+      {
+        "label": "D",
+        "text": "Bimbisara"
+      }
+    ],
+    "correct_option": "A",
+    "explanation": "Chandragupta Maurya founded the Mauryan Empire in 322 BCE after overthrowing the Nanda dynasty with the help of his mentor Chanakya."
+  },
+  {
+    "question_number": 13,
+    "subject": "General Awareness",
+    "chapter": "Science & Geography",
+    "difficulty": "easy",
+    "question_text": "What is the SI unit of Magnetic Flux Density?",
+    "options": [
+      {
+        "label": "A",
+        "text": "Tesla"
+      },
+      {
+        "label": "B",
+        "text": "Weber"
+      },
+      {
+        "label": "C",
+        "text": "Henry"
+      },
+      {
+        "label": "D",
+        "text": "Farad"
+      }
+    ],
+    "correct_option": "A",
+    "explanation": "The SI unit of magnetic flux density is the Tesla (T), equal to one Weber per square meter (Wb/m^2). The SI unit of magnetic flux itself is Weber (Wb)."
+  },
+  {
+    "question_number": 14,
+    "subject": "General Awareness",
+    "chapter": "Science & Geography",
+    "difficulty": "easy",
+    "question_text": "The Tropic of Cancer (23.5° N latitude) does NOT pass through which of the following Indian states?",
+    "options": [
+      {
+        "label": "A",
+        "text": "Odisha"
+      },
+      {
+        "label": "B",
+        "text": "Gujarat"
+      },
+      {
+        "label": "C",
+        "text": "Madhya Pradesh"
+      },
+      {
+        "label": "D",
+        "text": "Tripura"
+      }
+    ],
+    "correct_option": "A",
+    "explanation": "The Tropic of Cancer passes through 8 Indian states: Gujarat, Rajasthan, Madhya Pradesh, Chhattisgarh, Jharkhand, West Bengal, Tripura, and Mizoram. It does not pass through Odisha."
+  }
+]

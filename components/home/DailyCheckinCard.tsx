@@ -111,20 +111,42 @@ export const DailyCheckinCard: React.FC = () => {
           {/* Energy Row (only displays after mood selected) */}
           {selectedMood !== null && (
             <View style={styles.energySection}>
-              <Text style={styles.energyLabel}>Energy:</Text>
-              <View style={styles.energyRow}>
+              <View style={styles.energyHeaderRow}>
+                <Text style={styles.energyLabel}>Energy level</Text>
+                <Text style={styles.energyHint}>Tap to select</Text>
+              </View>
+              <View style={styles.energyBlocksRow}>
                 {[1, 2, 3, 4, 5].map((level) => {
-                  const isFilled = selectedEnergy !== null ? level <= selectedEnergy : false;
+                  const isFilled = selectedEnergy !== null && level <= selectedEnergy;
                   return (
                     <TouchableOpacity
                       key={level}
                       style={[
-                        styles.energyBar,
-                        isFilled && styles.energyBarFilled,
+                        styles.energyBlockTouch,
+                        isFilled && styles.energyBlockTouchFilled,
                       ]}
                       onPress={() => handleSelectEnergy(level)}
-                      activeOpacity={0.6}
-                    />
+                      activeOpacity={0.65}
+                      hitSlop={{ top: 8, bottom: 8, left: 2, right: 2 }}
+                    >
+                      <View
+                        style={[
+                          styles.energyBlockBar,
+                          {
+                            height: 8 + level * 5,
+                            backgroundColor: isFilled ? '#5B4FE8' : '#CBD5E1',
+                          },
+                        ]}
+                      />
+                      <Text
+                        style={[
+                          styles.energyBlockNumber,
+                          isFilled && styles.energyBlockNumberFilled,
+                        ]}
+                      >
+                        {level}
+                      </Text>
+                    </TouchableOpacity>
                   );
                 })}
               </View>
@@ -161,16 +183,19 @@ const styles = StyleSheet.create({
   moodRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    paddingHorizontal: 8,
+    width: '100%',
+    gap: 8,
     marginBottom: 6,
   },
   emojiBtn: {
-    width: 44,
-    height: 44,
-    borderRadius: 22,
+    flex: 1,
+    height: 46,
+    borderRadius: 14,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: '#F5F5F7',
+    backgroundColor: '#F8FAFC',
+    borderWidth: 1,
+    borderColor: '#E2E8F0',
   },
   emojiBtnSelected: {
     backgroundColor: '#FEF3DC', // amberSoft
@@ -184,31 +209,63 @@ const styles = StyleSheet.create({
     transform: [{ scale: 1.25 }],
   },
   energySection: {
-    marginTop: 14,
+    marginTop: 12,
     borderTopWidth: 1,
     borderColor: '#F2F1EE',
-    paddingTop: 12,
+    paddingTop: 10,
+  },
+  energyHeaderRow: {
     flexDirection: 'row',
+    justifyContent: 'space-between',
     alignItems: 'center',
+    marginBottom: 8,
   },
   energyLabel: {
     fontFamily: TYPOGRAPHY.fonts.sans,
     fontSize: 12,
-    color: '#9B9BAF',
-    marginRight: 12,
+    color: '#1E293B',
+    fontWeight: '600',
   },
-  energyRow: {
+  energyHint: {
+    fontFamily: TYPOGRAPHY.fonts.sans,
+    fontSize: 11,
+    color: '#64748B',
+  },
+  energyBlocksRow: {
     flexDirection: 'row',
+    justifyContent: 'space-between',
+    width: '100%',
+    gap: 6,
   },
-  energyBar: {
-    width: 32,
-    height: 10,
-    borderRadius: 5,
-    backgroundColor: '#E8E7E3',
-    marginRight: 8,
+  energyBlockTouch: {
+    flex: 1,
+    height: 46,
+    borderRadius: 10,
+    backgroundColor: '#F8FAFC',
+    borderWidth: 1,
+    borderColor: '#E2E8F0',
+    alignItems: 'center',
+    justifyContent: 'flex-end',
+    paddingBottom: 5,
+    gap: 3,
   },
-  energyBarFilled: {
-    backgroundColor: '#5B4FE8', // violet
+  energyBlockTouchFilled: {
+    backgroundColor: '#EEF2FF',
+    borderColor: '#C7D2FE',
+  },
+  energyBlockBar: {
+    width: 12,
+    borderRadius: 3,
+  },
+  energyBlockNumber: {
+    fontFamily: 'DMMono',
+    fontSize: 10,
+    color: '#94A3B8',
+    fontWeight: '600',
+  },
+  energyBlockNumberFilled: {
+    color: '#5B4FE8',
+    fontWeight: '700',
   },
   loggedContainer: {
     alignItems: 'center',

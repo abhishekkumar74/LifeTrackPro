@@ -362,7 +362,7 @@ export default function HomeDashboardScreen(): React.JSX.Element {
     const habit = stats.habits.find((h) => h.id === habitId);
     if (!habit) return;
 
-    await toggleHabit(
+    const success = await toggleHabit(
       habitId,
       habit.completedToday,
       (newDone) => {
@@ -381,6 +381,10 @@ export default function HomeDashboardScreen(): React.JSX.Element {
         );
       }
     );
+
+    if (success) {
+      queryClient.invalidateQueries({ queryKey: ['habits', user?.id] });
+    }
   }, [stats.habits, user?.id]);
 
   // Find routine block active right now

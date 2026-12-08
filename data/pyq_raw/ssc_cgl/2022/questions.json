@@ -1,0 +1,380 @@
+[
+  {
+    "question_number": 1,
+    "subject": "Quantitative Aptitude",
+    "chapter": "Arithmetic (Percentage, Profit/Loss, SI/CI)",
+    "difficulty": "medium",
+    "question_text": "A vessel contains 60 liters of pure milk. 12 liters of milk are taken out and replaced with water. This process is repeated one more time. What is the remaining quantity of pure milk in the vessel?",
+    "options": [
+      {
+        "label": "A",
+        "text": "38.4 liters"
+      },
+      {
+        "label": "B",
+        "text": "40.0 liters"
+      },
+      {
+        "label": "C",
+        "text": "36.0 liters"
+      },
+      {
+        "label": "D",
+        "text": "42.5 liters"
+      }
+    ],
+    "correct_option": "A",
+    "explanation": "Remaining pure milk = Initial * (1 - x / V)^n = 60 * (1 - 12/60)^2 = 60 * (4/5)^2 = 60 * (16/25) = 2.4 * 16 = 38.4 liters."
+  },
+  {
+    "question_number": 2,
+    "subject": "Quantitative Aptitude",
+    "chapter": "Algebra & Number System",
+    "difficulty": "easy",
+    "question_text": "What is the unit digit in the product: (217)^413 * (819)^547 * (414)^624 * (342)^812?",
+    "options": [
+      {
+        "label": "A",
+        "text": "8"
+      },
+      {
+        "label": "B",
+        "text": "6"
+      },
+      {
+        "label": "C",
+        "text": "4"
+      },
+      {
+        "label": "D",
+        "text": "2"
+      }
+    ],
+    "correct_option": "A",
+    "explanation": "1) 7^(413): 413 mod 4 = 1 => 7^1 = 7. 2) 9^(547): Odd power of 9 ends in 9. 3) 4^(624): Even power of 4 ends in 6. 4) 2^(812): 812 is divisible by 4 => 2^4 ends in 6. Product of unit digits: 7 * 9 * 6 * 6 = 63 (ends in 3) * 36 (ends in 6) => 3 * 6 = 18 (ends in 8)."
+  },
+  {
+    "question_number": 3,
+    "subject": "Quantitative Aptitude",
+    "chapter": "Geometry & Mensuration",
+    "difficulty": "medium",
+    "question_text": "The ratio of the radius and height of a right circular cylinder is 2 : 3 and its volume is 12,936 cm^3. Find its total surface area. (Take pi = 22/7)",
+    "options": [
+      {
+        "label": "A",
+        "text": "3,080 cm^2"
+      },
+      {
+        "label": "B",
+        "text": "2,464 cm^2"
+      },
+      {
+        "label": "C",
+        "text": "3,520 cm^2"
+      },
+      {
+        "label": "D",
+        "text": "1,848 cm^2"
+      }
+    ],
+    "correct_option": "A",
+    "explanation": "Let r = 2x, h = 3x. Volume = pi * r^2 * h = (22/7) * 4x^2 * 3x = (264/7) x^3 = 12936 => x^3 = (12936 * 7) / 264 = 49 * 7 = 343 => x = 7. r = 14 cm, h = 21 cm. Total surface area = 2 * pi * r * (r + h) = 2 * (22/7) * 14 * 35 = 88 * 35 = 3,080 cm^2."
+  },
+  {
+    "question_number": 4,
+    "subject": "Quantitative Aptitude",
+    "chapter": "Trigonometry & DI",
+    "difficulty": "easy",
+    "question_text": "From the top of a 75 m high cliff, the angle of depression of a boat on the sea is 30°. How far is the boat from the base of the cliff?",
+    "options": [
+      {
+        "label": "A",
+        "text": "75 * sqrt(3) m"
+      },
+      {
+        "label": "B",
+        "text": "75 / sqrt(3) m"
+      },
+      {
+        "label": "C",
+        "text": "150 m"
+      },
+      {
+        "label": "D",
+        "text": "50 * sqrt(3) m"
+      }
+    ],
+    "correct_option": "A",
+    "explanation": "tan 30° = Height / Distance => 1 / sqrt(3) = 75 / d => d = 75 * sqrt(3) m."
+  },
+  {
+    "question_number": 5,
+    "subject": "General Intelligence & Reasoning",
+    "chapter": "Analogies & Classification",
+    "difficulty": "medium",
+    "question_text": "Select the related number from the given options:\n14 : 210 :: 18 : ?",
+    "options": [
+      {
+        "label": "A",
+        "text": "342"
+      },
+      {
+        "label": "B",
+        "text": "324"
+      },
+      {
+        "label": "C",
+        "text": "360"
+      },
+      {
+        "label": "D",
+        "text": "306"
+      }
+    ],
+    "correct_option": "A",
+    "explanation": "Pattern: n : n^2 + n. For 14: 14^2 + 14 = 196 + 14 = 210. For 18: 18^2 + 18 = 324 + 18 = 342."
+  },
+  {
+    "question_number": 6,
+    "subject": "General Intelligence & Reasoning",
+    "chapter": "Coding-Decoding & Blood Relations",
+    "difficulty": "easy",
+    "question_text": "If 'A + B' means A is the father of B, 'A - B' means A is the sister of B, and 'A * B' means A is the brother of B, which of the following represents 'P is the aunt of Q'?",
+    "options": [
+      {
+        "label": "A",
+        "text": "P - R + Q"
+      },
+      {
+        "label": "B",
+        "text": "P + R - Q"
+      },
+      {
+        "label": "C",
+        "text": "P * R + Q"
+      },
+      {
+        "label": "D",
+        "text": "P - R * Q"
+      }
+    ],
+    "correct_option": "A",
+    "explanation": "In 'P - R + Q': P is the sister of R, and R is the father of Q. Thus, P is the paternal aunt of Q."
+  },
+  {
+    "question_number": 7,
+    "subject": "General Intelligence & Reasoning",
+    "chapter": "Direction Sense & Distance",
+    "difficulty": "medium",
+    "question_text": "A person faces North. He turns 90° clockwise, then 135° anticlockwise, and finally 180° clockwise. Which direction is he facing now?",
+    "options": [
+      {
+        "label": "A",
+        "text": "South-East"
+      },
+      {
+        "label": "B",
+        "text": "North-East"
+      },
+      {
+        "label": "C",
+        "text": "South-West"
+      },
+      {
+        "label": "D",
+        "text": "North-West"
+      }
+    ],
+    "correct_option": "A",
+    "explanation": "Net turn = +90° - 135° + 180° = +135° (clockwise). Turning 135° clockwise from North lands in the South-East direction."
+  },
+  {
+    "question_number": 8,
+    "subject": "English Comprehension",
+    "chapter": "Grammar Rules & Error Spotting",
+    "difficulty": "hard",
+    "question_text": "Spot the error in the sentence:\n'Scarcely had she finished reading the letter / when the doorbell rang loudly / and startled everyone in the room.'",
+    "options": [
+      {
+        "label": "A",
+        "text": "No error"
+      },
+      {
+        "label": "B",
+        "text": "Scarcely had she finished"
+      },
+      {
+        "label": "C",
+        "text": "when the doorbell rang loudly"
+      },
+      {
+        "label": "D",
+        "text": "and startled everyone"
+      }
+    ],
+    "correct_option": "A",
+    "explanation": "'Scarcely... when' is the correct correlative conjunction pair, and inversion ('had she finished') is properly observed. The sentence is grammatically correct (No error)."
+  },
+  {
+    "question_number": 9,
+    "subject": "English Comprehension",
+    "chapter": "Vocabulary & Idioms",
+    "difficulty": "easy",
+    "question_text": "Select the most appropriate synonym of:\nPLACID",
+    "options": [
+      {
+        "label": "A",
+        "text": "Calm"
+      },
+      {
+        "label": "B",
+        "text": "Agitated"
+      },
+      {
+        "label": "C",
+        "text": "Turbulent"
+      },
+      {
+        "label": "D",
+        "text": "Violent"
+      }
+    ],
+    "correct_option": "A",
+    "explanation": "'Placid' means tranquil, peaceful, and calm. Agitated and turbulent are antonyms."
+  },
+  {
+    "question_number": 10,
+    "subject": "English Comprehension",
+    "chapter": "Vocabulary & Idioms",
+    "difficulty": "medium",
+    "question_text": "What is the meaning of the idiom:\n'To take the bull by the horns'",
+    "options": [
+      {
+        "label": "A",
+        "text": "To face a difficult or dangerous situation directly and courageously"
+      },
+      {
+        "label": "B",
+        "text": "To act impulsively without considering the risks"
+      },
+      {
+        "label": "C",
+        "text": "To physically fight with an enraged animal"
+      },
+      {
+        "label": "D",
+        "text": "To surrender unconditionally"
+      }
+    ],
+    "correct_option": "A",
+    "explanation": "'To take the bull by the horns' means to confront a crisis or dilemma directly and boldly rather than avoiding it."
+  },
+  {
+    "question_number": 11,
+    "subject": "General Awareness",
+    "chapter": "History & Polity",
+    "difficulty": "easy",
+    "question_text": "Who was the Viceroy of India when the partition of Bengal took place in 1905?",
+    "options": [
+      {
+        "label": "A",
+        "text": "Lord Curzon"
+      },
+      {
+        "label": "B",
+        "text": "Lord Dalhousie"
+      },
+      {
+        "label": "C",
+        "text": "Lord Ripon"
+      },
+      {
+        "label": "D",
+        "text": "Lord Canning"
+      }
+    ],
+    "correct_option": "A",
+    "explanation": "Lord Curzon announced the partition of Bengal on 16 October 1905, triggering the nationwide Swadeshi and Boycott movement."
+  },
+  {
+    "question_number": 12,
+    "subject": "General Awareness",
+    "chapter": "Science & Geography",
+    "difficulty": "easy",
+    "question_text": "Which layer of the atmosphere contains the ozone layer that absorbs harmful ultraviolet (UV) solar radiation?",
+    "options": [
+      {
+        "label": "A",
+        "text": "Stratosphere"
+      },
+      {
+        "label": "B",
+        "text": "Troposphere"
+      },
+      {
+        "label": "C",
+        "text": "Mesosphere"
+      },
+      {
+        "label": "D",
+        "text": "Thermosphere"
+      }
+    ],
+    "correct_option": "A",
+    "explanation": "The ozone layer (ozonosphere) lies in the lower portion of the stratosphere from approximately 15 to 35 km above Earth."
+  },
+  {
+    "question_number": 13,
+    "subject": "General Awareness",
+    "chapter": "Science & Geography",
+    "difficulty": "medium",
+    "question_text": "Deficiency of which vitamin causes the disease 'Night Blindness' (Nyctalopia)?",
+    "options": [
+      {
+        "label": "A",
+        "text": "Vitamin A (Retinol)"
+      },
+      {
+        "label": "B",
+        "text": "Vitamin C (Ascorbic Acid)"
+      },
+      {
+        "label": "C",
+        "text": "Vitamin D (Calciferol)"
+      },
+      {
+        "label": "D",
+        "text": "Vitamin B1 (Thiamine)"
+      }
+    ],
+    "correct_option": "A",
+    "explanation": "Vitamin A is essential for the formation of rhodopsin in rod cells of the retina. Its deficiency causes night blindness and xerophthalmia."
+  },
+  {
+    "question_number": 14,
+    "subject": "General Awareness",
+    "chapter": "Current Affairs GK",
+    "difficulty": "medium",
+    "question_text": "Which Article of the Indian Constitution empowers the President to impose President's Rule in a state upon failure of constitutional machinery?",
+    "options": [
+      {
+        "label": "A",
+        "text": "Article 356"
+      },
+      {
+        "label": "B",
+        "text": "Article 352"
+      },
+      {
+        "label": "C",
+        "text": "Article 360"
+      },
+      {
+        "label": "D",
+        "text": "Article 365"
+      }
+    ],
+    "correct_option": "A",
+    "explanation": "Article 356 allows President's Rule if a state government cannot be carried on in accordance with the provisions of the Constitution. Article 352 is National Emergency, and Article 360 is Financial Emergency."
+  }
+]

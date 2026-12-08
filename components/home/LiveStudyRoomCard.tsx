@@ -115,7 +115,7 @@ export const LiveStudyRoomCard = React.memo(() => {
     >
       {/* Left Icon with conditional live pulsing ring */}
       <View style={[styles.iconContainer, hasLiveRooms && styles.iconContainerLive]}>
-        <Users size={18} color="#5B4FE8" strokeWidth={2.4} />
+        <Users size={20} color="#5B4FE8" strokeWidth={2.4} />
         {hasLiveRooms && (
           <View style={styles.pulseRing}>
             <Animated.View style={[styles.liveDot, animatedPulseStyle]} />
@@ -174,12 +174,12 @@ const styles = StyleSheet.create({
     borderRadius: 20,
     borderWidth: 1.2,
     borderColor: '#E8E5F8',
-    paddingVertical: 10,
-    paddingHorizontal: 14,
+    paddingVertical: 13,
+    paddingHorizontal: 15,
     flexDirection: 'row',
     alignItems: 'center',
     marginTop: 10,
-    minHeight: 56,
+    minHeight: 68,
     shadowColor: '#5B4FE8',
     shadowOffset: { width: 0, height: 3 },
     shadowOpacity: 0.08,
@@ -187,13 +187,13 @@ const styles = StyleSheet.create({
     elevation: 3,
   },
   iconContainer: {
-    width: 38,
-    height: 38,
-    borderRadius: 12,
+    width: 42,
+    height: 42,
+    borderRadius: 13,
     backgroundColor: 'rgba(91, 79, 232, 0.08)',
     justifyContent: 'center',
     alignItems: 'center',
-    marginRight: 11,
+    marginRight: 12,
     position: 'relative',
   },
   iconContainerLive: {
@@ -223,7 +223,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
-    marginBottom: 2,
+    marginBottom: 3,
   },
   headline: {
     fontFamily: 'DMSans-Bold',
@@ -256,13 +256,13 @@ const styles = StyleSheet.create({
   },
   subtext: {
     fontFamily: 'DMSans-Medium',
-    fontSize: 11.5,
+    fontSize: 12,
     color: '#7E8098',
   },
   actionButton: {
     backgroundColor: '#5B4FE8',
-    paddingHorizontal: 11,
-    paddingVertical: 6.5,
+    paddingHorizontal: 12,
+    paddingVertical: 8,
     borderRadius: 14,
     justifyContent: 'center',
     alignItems: 'center',

@@ -18,6 +18,7 @@ import { useRef, useEffect } from 'react';
 import { tabScrollRefs } from '@/lib/utils/tab-scroll';
 import {
   Calendar,
+  Check,
   CheckSquare,
   Clock,
   Share2,
@@ -29,12 +30,15 @@ import {
   Sparkles,
   TrendingUp,
   Trophy,
+  Users,
 } from 'lucide-react-native';
 import * as Haptics from 'expo-haptics';
 import Svg, {
   Path,
   Circle,
   Defs,
+  ClipPath,
+  G,
   LinearGradient,
   Stop,
   Line,
@@ -73,6 +77,7 @@ type PeriodType = 'day' | 'week' | 'month';
 
 export default function StatsScreen(): React.JSX.Element {
   const [selectedPeriod, setSelectedPeriod] = useState<PeriodType>('week');
+  const [reportCardSize, setReportCardSize] = useState({ width: 340, height: 222 });
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [focusToggle, setFocusToggle] = useState<'today' | 'week'>('week');
   const [shareProgressModalVisible, setShareProgressModalVisible] = useState(false);
@@ -694,96 +699,199 @@ export default function StatsScreen(): React.JSX.Element {
             />
           }
         >
-          {/* SINGLE UNIFIED HERO CARD */}
-          <View style={styles.unifiedHeroCard}>
-            <Text style={styles.unifiedHeroTitle}>
-              {selectedPeriod === 'day'
-                ? "Today's Focus & Momentum"
+          {/* LAYERED REPORT & SHARE PROGRESS CARD */}
+          {(() => {
+            const now = new Date();
+            const fmtShort = (d: Date) =>
+              d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+            const weekStart = new Date(now);
+            weekStart.setDate(now.getDate() - 6);
+            const reportTitle =
+              selectedPeriod === 'day'
+                ? 'DAILY REPORT'
                 : selectedPeriod === 'month'
-                ? "This Month's Growth & Report"
-                : "This Week's Growth & Report"}
-            </Text>
+                ? 'MONTHLY REPORT'
+                : 'WEEKLY REPORT';
+            const dateRangeLabel =
+              selectedPeriod === 'day'
+                ? fmtShort(now)
+                : selectedPeriod === 'month'
+                ? now.toLocaleDateString('en-US', { month: 'short', year: 'numeric' })
+                : `${fmtShort(weekStart)} – ${fmtShort(now)}`;
 
-            {selectedPeriod === 'day' ? (
-              <Text style={styles.unifiedHeroDesc}>
-                You logged <Text style={styles.highlightWhite}>{dailyAverageFocusMinutes} min</Text> of focus today — outperforming <Text style={styles.highlightGold}>92% of peers</Text> in your category!
-              </Text>
-            ) : selectedPeriod === 'month' ? (
-              <Text style={styles.unifiedHeroDesc}>
-                You averaged <Text style={styles.highlightWhite}>{dailyAverageFocusMinutes} min/day</Text> this month — staying ahead of <Text style={styles.highlightGold}>92% of peers</Text> in your category!
-              </Text>
-            ) : (
-              <Text style={styles.unifiedHeroDesc}>
-                You focused for <Text style={styles.highlightWhite}>{dailyAverageFocusMinutes} min/day</Text> on average — studying more than <Text style={styles.highlightGold}>92% of peers</Text> in your category!
-              </Text>
-            )}
+            return (
+              <View style={styles.unifiedReportShell}>
+                {/* Top Light Header Strip */}
+                <View style={styles.reportShellHeader}>
+                  <View style={styles.reportShellHeaderLeft}>
+                    <TrendingUp size={15} color="#5B4FE8" strokeWidth={2.4} />
+                    <Text style={styles.reportShellTitle}>{reportTitle}</Text>
+                  </View>
 
-            <View style={styles.unifiedMetricsRow}>
-              {/* Card 1: Total Focus */}
-              <View style={styles.unifiedMetricCard}>
-                <View style={styles.metricCardHeader}>
-                  <Clock size={11} color="#A78BFA" />
-                  <Text style={styles.unifiedMetricLabel}>
-                    {selectedPeriod === 'day' ? 'TODAY' : selectedPeriod === 'month' ? 'THIS MO' : 'THIS WK'}
-                  </Text>
+                  <View style={styles.reportDatePill}>
+                    <Calendar size={12} color="#5C5C70" />
+                    <Text style={styles.reportDateText}>{dateRangeLabel}</Text>
+                  </View>
                 </View>
-                <Text style={styles.unifiedMetricValue} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>
-                  {Math.round(periodFocusMinutes)} min
-                </Text>
-              </View>
 
-              {/* Card 2: Streak / Active Days */}
-              <View style={styles.unifiedMetricCard}>
-                <View style={styles.metricCardHeader}>
-                  <Flame size={11} color="#F59E0B" fill="#F59E0B" />
-                  <Text style={styles.unifiedMetricLabel}>
-                    {selectedPeriod === 'day' ? 'STREAK' : 'ACTIVE'}
-                  </Text>
+                {/* Inner Dark Navy Hero Card with Smooth S-Curve Cutout */}
+                <View
+                  style={styles.unifiedHeroCardWrap}
+                  onLayout={(e) => {
+                    const { width, height } = e.nativeEvent.layout;
+                    if (
+                      width > 0 &&
+                      height > 0 &&
+                      (Math.abs(width - reportCardSize.width) > 1 ||
+                        Math.abs(height - reportCardSize.height) > 1)
+                    ) {
+                      setReportCardSize({ width, height });
+                    }
+                  }}
+                >
+                  {(() => {
+                    const w = reportCardSize.width;
+                    const h = reportCardSize.height;
+                    const r = 18; // concentric with 24px outer shell - 6px padding
+                    const ch = 48; // fixed pocket height for 40px button
+                    const cw = 188; // wide enough for a sweeping S-curve
+                    const d = [
+                      `M 0 ${r}`,
+                      `Q 0 0 ${r} 0`,
+                      `L ${w - r} 0`,
+                      `Q ${w} 0 ${w} ${r}`,
+                      `L ${w} ${h - ch - 20}`,
+                      `Q ${w} ${h - ch} ${w - 20} ${h - ch}`,
+                      `L ${w - cw + 36} ${h - ch}`,
+                      `C ${w - cw + 8} ${h - ch} ${w - cw + 8} ${h} ${w - cw - 20} ${h}`,
+                      `L ${r} ${h}`,
+                      `Q 0 ${h} 0 ${h - r}`,
+                      'Z',
+                    ].join(' ');
+
+                    return (
+                      <Svg
+                        width={w}
+                        height={h}
+                        style={StyleSheet.absoluteFill}
+                        pointerEvents="none"
+                      >
+                        <Defs>
+                          <ClipPath id="reportCardClip">
+                            <Path d={d} />
+                          </ClipPath>
+                        </Defs>
+                        <Path d={d} fill="#131422" />
+                        <G clipPath="url(#reportCardClip)">
+                          <Circle
+                            cx={w - 28}
+                            cy={10}
+                            r={115}
+                            fill="rgba(39, 36, 78, 0.45)"
+                          />
+                          <Circle
+                            cx={w - 12}
+                            cy={14}
+                            r={78}
+                            fill="rgba(51, 48, 102, 0.55)"
+                          />
+                        </G>
+                        <Path
+                          d={d}
+                          fill="none"
+                          stroke="rgba(255, 255, 255, 0.08)"
+                          strokeWidth={1}
+                        />
+                      </Svg>
+                    );
+                  })()}
+
+                  <View style={styles.unifiedHeroInner}>
+                    {/* Top Row: Total Focus + Peer Comparison */}
+                    <View style={styles.heroFocusRow}>
+                      <View style={styles.heroFocusCol}>
+                        <Text style={styles.heroFocusLabel}>Total Focus</Text>
+                        <Text
+                          style={styles.heroFocusValue}
+                          numberOfLines={1}
+                          adjustsFontSizeToFit
+                          minimumFontScale={0.75}
+                        >
+                          {Math.round(periodFocusMinutes)} min
+                        </Text>
+                      </View>
+
+                      {/* Peer Comparison Pill */}
+                      <View style={styles.heroPeerPill}>
+                        <Users size={14} color="#A59DFF" style={{ flexShrink: 0 }} />
+                        <Text style={styles.heroPeerText}>
+                          Focused more than <Text style={styles.highlightGold}>92%</Text> of peers!
+                        </Text>
+                      </View>
+                    </View>
+
+                    <View style={styles.heroDivider} />
+
+                    {/* Bottom 3-Column Metrics */}
+                    <View style={styles.unifiedMetricsRow}>
+                      <View style={styles.unifiedMetricCol}>
+                        <View style={styles.metricCardHeader}>
+                          <Flame size={12} color="#F59E0B" fill="#F59E0B" />
+                          <Text style={styles.unifiedMetricLabel}>
+                            {selectedPeriod === 'day' ? 'Streak' : 'Active Days'}
+                          </Text>
+                        </View>
+                        <Text style={[styles.unifiedMetricValue, { color: '#FCD34D' }]}>
+                          {periodActiveDaysCount}d
+                        </Text>
+                      </View>
+
+                      <View style={styles.heroVertDivider} />
+
+                      <View style={styles.unifiedMetricCol}>
+                        <View style={styles.metricCardHeader}>
+                          <CheckSquare size={12} color="#34D399" />
+                          <Text style={styles.unifiedMetricLabel}>
+                            {selectedPeriod === 'day' ? 'Tasks' : 'Habits'}
+                          </Text>
+                        </View>
+                        <Text style={[styles.unifiedMetricValue, { color: '#6EE7B7' }]}>
+                          {periodHabitStat}
+                        </Text>
+                      </View>
+
+                      <View style={styles.heroVertDivider} />
+
+                      <View style={styles.unifiedMetricCol}>
+                        <View style={styles.metricCardHeader}>
+                          <Trophy size={12} color="#FBBF24" />
+                          <Text style={styles.unifiedMetricLabel}>
+                            {selectedPeriod === 'day' ? 'Peak Hr' : 'Peak Day'}
+                          </Text>
+                        </View>
+                        <Text style={[styles.unifiedMetricValue, { color: '#FCD34D' }]}>
+                          {periodPeakStat}
+                        </Text>
+                      </View>
+                    </View>
+                  </View>
+
+                  {/* Nested Share Button inside Bottom-Right Curve */}
+                  <TouchableOpacity
+                    style={styles.unifiedShareBtn}
+                    onPress={() => {
+                      Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
+                      setShareProgressModalVisible(true);
+                    }}
+                    activeOpacity={0.85}
+                  >
+                    <Share2 size={14} color="#FFFFFF" />
+                    <Text style={styles.unifiedShareBtnText}>Share Progress</Text>
+                  </TouchableOpacity>
                 </View>
-                <Text style={[styles.unifiedMetricValue, { color: '#FDE68A' }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>
-                  {periodActiveDaysCount}d
-                </Text>
               </View>
-
-              {/* Card 3: Habit Rate / Tasks */}
-              <View style={styles.unifiedMetricCard}>
-                <View style={styles.metricCardHeader}>
-                  <CheckSquare size={11} color="#34D399" />
-                  <Text style={styles.unifiedMetricLabel}>
-                    {selectedPeriod === 'day' ? 'TASKS' : 'HABITS'}
-                  </Text>
-                </View>
-                <Text style={[styles.unifiedMetricValue, { color: '#6EE7B7' }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>
-                  {periodHabitStat}
-                </Text>
-              </View>
-
-              {/* Card 4: Best / Peak Day or Hour */}
-              <View style={styles.unifiedMetricCard}>
-                <View style={styles.metricCardHeader}>
-                  <Trophy size={11} color="#FBBF24" />
-                  <Text style={styles.unifiedMetricLabel}>
-                    {selectedPeriod === 'day' ? 'PEAK HR' : 'PEAK DAY'}
-                  </Text>
-                </View>
-                <Text style={[styles.unifiedMetricValue, { color: '#FCD34D' }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>
-                  {periodPeakStat}
-                </Text>
-              </View>
-            </View>
-
-            <TouchableOpacity
-              style={styles.unifiedShareBtn}
-              onPress={() => {
-                Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
-                setShareProgressModalVisible(true);
-              }}
-              activeOpacity={0.85}
-            >
-              <Share2 size={16} color="#FFFFFF" />
-              <Text style={styles.unifiedShareBtnText}>Share Progress Card</Text>
-            </TouchableOpacity>
-          </View>
+            );
+          })()}
           {isNewUser && (
             <View style={styles.newUserBanner}>
               <View style={{ marginBottom: 8 }}>
@@ -990,33 +1098,34 @@ export default function StatsScreen(): React.JSX.Element {
 
 
 
-          {/* SECTION 2: Mood Picker + Streak Card */}
+          {/* SECTION 2: Daily Check-in & Streak Card */}
           <View style={styles.sectionCard}>
-            <View style={styles.moodStreakRow}>
-              {/* Left Column: Mood Log form */}
-              <View style={styles.moodCol}>
-                <MoodPicker
-                  todayCheckin={todayCheckinQuery.data || null}
-                  onLog={handleLogCheckin}
-                  isLoading={todayCheckinQuery.isLoading || logCheckinMutation.isPending}
-                />
+            <View style={styles.checkinCardHeader}>
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+                <Text style={styles.checkinCardTitle}>DAILY CHECK-IN</Text>
+                {todayCheckinQuery.data && (
+                  <View style={styles.checkinDoneBadge}>
+                    <Check size={11} color="#00B894" />
+                    <Text style={styles.checkinDoneText}>Completed</Text>
+                  </View>
+                )}
               </View>
-
-              {/* Middle vertical line divider */}
-              <View style={styles.verticalDivider} />
-
-              {/* Right Column: Streak Widget */}
-              <View style={styles.streakCol}>
-                <Text style={styles.streakLabel}>STREAK</Text>
-                <View style={styles.streakCircle}>
-                  <Flame size={20} color="#E8A020" fill="#E8A020" />
-                  <Text style={styles.streakNumber}>
-                    {todayStats.isLoading ? '-' : todayStats.habitStreak}
-                  </Text>
-                  <Text style={styles.streakUnit}>days</Text>
-                </View>
+              <View style={styles.streakPill}>
+                <Flame size={14} color="#E8A020" fill="#E8A020" />
+                <Text style={styles.streakPillNumber}>
+                  {todayStats.isLoading ? '-' : todayStats.habitStreak}
+                </Text>
+                <Text style={styles.streakPillLabel}>
+                  {todayStats.habitStreak === 1 ? 'day streak' : 'days streak'}
+                </Text>
               </View>
             </View>
+
+            <MoodPicker
+              todayCheckin={todayCheckinQuery.data || null}
+              onLog={handleLogCheckin}
+              isLoading={todayCheckinQuery.isLoading || logCheckinMutation.isPending}
+            />
           </View>
 
           {/* ==========================================
@@ -1371,97 +1480,162 @@ const styles = StyleSheet.create({
     paddingBottom: 100,
     gap: 20,
   },
-  unifiedHeroCard: {
-    backgroundColor: '#111026',
-    borderRadius: 22,
-    borderWidth: 1.5,
-    borderColor: 'rgba(124, 58, 237, 0.32)',
-    padding: 20,
+  unifiedReportShell: {
+    backgroundColor: '#FAF8F5',
+    borderRadius: 24,
+    borderWidth: 1,
+    borderColor: '#E8E7E3',
+    padding: 6,
     marginBottom: 4,
-    shadowColor: '#5B4FE8',
-    shadowOffset: { width: 0, height: 8 },
-    shadowOpacity: 0.22,
+    shadowColor: '#17172A',
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.08,
     shadowRadius: 16,
-    elevation: 6,
-    overflow: 'hidden',
+    elevation: 4,
   },
-  unifiedHeroTitle: {
+  reportShellHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: 10,
+    paddingTop: 6,
+    paddingBottom: 10,
+  },
+  reportShellHeaderLeft: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 7,
+  },
+  reportShellTitle: {
     fontFamily: 'Outfit-Bold',
-    fontSize: 22,
-    color: '#FFFFFF',
-    letterSpacing: -0.3,
-    marginBottom: 8,
-    lineHeight: 28,
+    fontSize: 12.5,
+    color: '#17172A',
+    letterSpacing: 1.4,
   },
-  unifiedHeroDesc: {
-    fontFamily: 'DMSans',
-    fontSize: 13,
-    color: '#9E9EB8',
-    lineHeight: 20,
-    marginBottom: 16,
+  reportDatePill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+    backgroundColor: '#FFFFFF',
+    borderWidth: 1,
+    borderColor: '#E8E7E3',
+    borderRadius: 12,
+    paddingHorizontal: 10,
+    paddingVertical: 4.5,
   },
-  highlightWhite: {
-    color: '#FFFFFF',
+  reportDateText: {
     fontFamily: 'DMSans-Bold',
-    fontWeight: '700',
+    fontSize: 11,
+    color: '#3F3F52',
+  },
+  unifiedHeroCardWrap: {
+    position: 'relative',
+  },
+  unifiedHeroInner: {
+    padding: 18,
+    paddingBottom: 60,
+  },
+  heroFocusRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 10,
+  },
+  heroFocusCol: {
+    flexShrink: 1,
+  },
+  heroFocusLabel: {
+    fontFamily: 'DMSans-Medium',
+    fontSize: 12,
+    color: '#9E9EB8',
+    marginBottom: 2,
+  },
+  heroFocusValue: {
+    fontFamily: 'Outfit-Bold',
+    fontSize: 30,
+    color: '#FFFFFF',
+    letterSpacing: -0.8,
+  },
+  heroPeerPill: {
+    maxWidth: 170,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    backgroundColor: 'rgba(255, 255, 255, 0.06)',
+    borderWidth: 1,
+    borderColor: 'rgba(255, 255, 255, 0.12)',
+    borderRadius: 14,
+    paddingHorizontal: 11,
+    paddingVertical: 8,
+  },
+  heroPeerText: {
+    flex: 1,
+    fontFamily: 'DMSans-Medium',
+    fontSize: 10.5,
+    color: '#D8D8EC',
+    lineHeight: 14,
   },
   highlightGold: {
     color: '#FBBF24',
     fontFamily: 'DMSans-Bold',
     fontWeight: '700',
   },
+  heroDivider: {
+    height: 1,
+    backgroundColor: 'rgba(255, 255, 255, 0.09)',
+    marginVertical: 15,
+  },
   unifiedMetricsRow: {
     flexDirection: 'row',
-    gap: 8,
-    marginBottom: 16,
-  },
-  unifiedMetricCard: {
-    flex: 1,
-    backgroundColor: 'rgba(255, 255, 255, 0.05)',
-    borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.08)',
-    borderRadius: 12,
-    paddingVertical: 10,
-    paddingHorizontal: 4,
     alignItems: 'center',
-    justifyContent: 'center',
+  },
+  unifiedMetricCol: {
+    flex: 1,
+    alignItems: 'flex-start',
+    paddingHorizontal: 6,
+  },
+  heroVertDivider: {
+    width: 1,
+    height: 34,
+    backgroundColor: 'rgba(255, 255, 255, 0.1)',
   },
   metricCardHeader: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 4,
-    marginBottom: 4,
+    gap: 5,
+    marginBottom: 5,
   },
   unifiedMetricLabel: {
-    fontFamily: 'DMSans-Bold',
-    fontSize: 9,
-    color: '#8E8EA8',
-    letterSpacing: 0.6,
+    fontFamily: 'DMSans-Medium',
+    fontSize: 11,
+    color: '#A5A5BE',
     includeFontPadding: false,
   },
   unifiedMetricValue: {
-    fontFamily: 'DMSans-Bold',
-    fontSize: 15,
+    fontFamily: 'Outfit-Bold',
+    fontSize: 20,
     color: '#FFFFFF',
-    fontWeight: '700',
     includeFontPadding: false,
   },
   unifiedShareBtn: {
+    position: 'absolute',
+    right: 2,
+    bottom: 2,
+    width: 158,
     backgroundColor: '#5B4FE8',
-    height: 48,
-    borderRadius: 14,
+    height: 40,
+    borderRadius: 20,
     borderWidth: 1,
-    borderColor: 'rgba(196, 181, 253, 0.35)',
+    borderColor: 'rgba(255, 255, 255, 0.22)',
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    paddingHorizontal: 16,
-    gap: 8,
+    gap: 7,
     shadowColor: '#5B4FE8',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.35,
-    shadowRadius: 8,
-    elevation: 4,
+    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.45,
+    shadowRadius: 12,
+    elevation: 8,
   },
   unifiedShareBtnLeft: {
     flexDirection: 'row',
@@ -1770,6 +1944,59 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.03,
     shadowRadius: 4,
     elevation: 1,
+  },
+  checkinCardHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 12,
+    paddingBottom: 10,
+    borderBottomWidth: 1,
+    borderBottomColor: '#F2F1EE',
+  },
+  checkinCardTitle: {
+    fontFamily: 'DMSans-Medium',
+    fontSize: 11,
+    color: '#9B9BAF',
+    letterSpacing: 1.2,
+    fontWeight: '600',
+  },
+  checkinDoneBadge: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 3,
+    backgroundColor: 'rgba(0, 184, 148, 0.1)',
+    paddingHorizontal: 7,
+    paddingVertical: 2.5,
+    borderRadius: 6,
+  },
+  checkinDoneText: {
+    fontFamily: 'DMSans-Medium',
+    fontSize: 10.5,
+    color: '#00B894',
+    fontWeight: '600',
+  },
+  streakPill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+    backgroundColor: '#FFF8EB',
+    paddingHorizontal: 9,
+    paddingVertical: 3.5,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: 'rgba(232, 160, 32, 0.25)',
+  },
+  streakPillNumber: {
+    fontFamily: 'Outfit-Bold',
+    fontSize: 13,
+    color: '#E8A020',
+    fontWeight: '700',
+  },
+  streakPillLabel: {
+    fontFamily: 'DMSans-Medium',
+    fontSize: 11,
+    color: '#78685E',
   },
   moodStreakRow: {
     flexDirection: 'row',

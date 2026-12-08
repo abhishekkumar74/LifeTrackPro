@@ -16,6 +16,7 @@ import { supabase } from '@/lib/supabase/client';
 import { StudyRoom } from '@/types/app.types';
 import { CONFIG } from '@/constants/config';
 import { shareReferralLink, getReferralUrl } from '@/lib/utils/referral';
+import { calculateFocusLevel } from '@/lib/utils/focus-rewards';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import * as Haptics from 'expo-haptics';
 import { Href, router, useLocalSearchParams } from 'expo-router';
@@ -422,11 +423,14 @@ export default function ActiveRoomScreen(): React.JSX.Element {
           status: 'completed',
         });
 
-        const earnedXp = Math.min(150, Math.max(20, Math.floor(durationMin / 5) * 10));
+        // Disciplined XP: ~3 XP per 10m, capped strictly at 25 XP per room session
+        const earnedXp = Math.min(25, Math.max(2, Math.floor(durationMin / 10) * 3));
         const currentXp = profile?.xp_points || 0;
+        const newXp = currentXp + earnedXp;
+        const newLevel = calculateFocusLevel(newXp).level;
         await supabase
           .from('profiles')
-          .update({ xp_points: currentXp + earnedXp })
+          .update({ xp_points: newXp, level: newLevel })
           .eq('id', currentUserId);
       } catch (e) {
         if (__DEV__) console.warn('Failed to save in-room study session:', e);

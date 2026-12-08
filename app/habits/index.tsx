@@ -104,26 +104,31 @@ export default function HabitsManagementScreen() {
 
   const handleToggleHabit = useCallback(async (habit: HabitWithStatus) => {
     const todayStr = getTodayLocal();
-    await toggleHabit({
+    // Cancel any in-flight refetches so stale DB data cannot overwrite the optimistic update
+    await queryClient.cancelQueries({ queryKey: ['habits', user?.id] });
+
+    const success = await toggleHabit({
       habitId: habit.id,
       date: todayStr,
       completedToday: habit.completedToday,
       onOptimisticUpdate: (newValue) => {
-        // Optimistic query data updates
+        // Optimistic query data update only — never invalidate before DB upsert completes
         queryClient.setQueryData(['habits', user?.id], (old: any) => {
           if (!old) return [];
           return old.map((h: any) =>
             h.id === habit.id ? { ...h, completedToday: newValue } : h
           );
         });
-
-        // Trigger background sync refetches
-        queryClient.invalidateQueries({ queryKey: ['habits', user?.id] });
-        queryClient.invalidateQueries({ queryKey: ['todayStats'] });
-        queryClient.invalidateQueries({ queryKey: ['stats'] });
       },
     });
-  }, [queryClient, user?.id]);
+
+    // Trigger background sync refetches only after the DB upsert has succeeded
+    if (success) {
+      queryClient.invalidateQueries({ queryKey: ['habits', user?.id] });
+      queryClient.invalidateQueries({ queryKey: ['todayStats'] });
+      queryClient.invalidateQueries({ queryKey: ['stats'] });
+    }
+  }, [queryClient, toggleHabit, user?.id]);
 
   // Reorder by Swapping
   const handleMove = useCallback(async (index: number, direction: 'up' | 'down') => {

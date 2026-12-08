@@ -75,6 +75,7 @@ import { supabase } from '@/lib/supabase/client';
 // Custom Components
 import { ChapterRow } from '@/components/learn/ChapterRow';
 import { Skeleton } from '@/components/shared/Skeleton';
+import { QuizHubView } from '@/components/quiz/QuizHubView';
 
 // Syllabus Templates
 import { SYLLABUS_TEMPLATES, getTemplateForExam } from '@/lib/utils/syllabus-templates';
@@ -205,6 +206,7 @@ const getExamCategory = (exam: { name?: string; slug?: string; exam_type?: strin
 
 export default function SyllabusScreen(): React.JSX.Element {
   const router = useRouter();
+  const [activeLearnTab, setActiveLearnTab] = useState<'syllabus' | 'quizzes'>('syllabus');
   const [searchQuery, setSearchQuery] = useState('');
   const [activeExamFilter, setActiveExamFilter] = useState<string>('all');
   const [isManageCurriculumOpen, setIsManageCurriculumOpen] = useState(false);
@@ -1262,43 +1264,102 @@ export default function SyllabusScreen(): React.JSX.Element {
       <SafeAreaView style={styles.safeArea} edges={['top']}>
         {/* Screen Header */}
         <View style={styles.header}>
-          <Text style={styles.headerTitle}>Syllabus</Text>
-          <View style={styles.headerRight}>
-            <TouchableOpacity
-              onPress={handleOpenAddTopic}
-              style={styles.headerBtnPlus}
-              activeOpacity={0.8}
-            >
-              <Plus size={20} color="#FFFFFF" />
-            </TouchableOpacity>
-          </View>
-        </View>
-
-        {/* Keyword Search bar */}
-        <View style={styles.searchBarContainer}>
-          <View style={styles.searchBarWrapper}>
-            <Search size={16} color="#9B9BAF" />
-            <TextInput
-              style={styles.searchTextInput}
-              value={searchQuery}
-              onChangeText={setSearchQuery}
-              placeholder="Search subjects, chapters, topics..."
-              placeholderTextColor="#9B9BAF"
-              clearButtonMode="while-editing"
-            />
-            {searchQuery.length > 0 && (
+          <Text style={styles.headerTitle}>
+            {activeLearnTab === 'syllabus' ? 'Syllabus' : 'Quizzes'}
+          </Text>
+          {activeLearnTab === 'syllabus' && (
+            <View style={styles.headerRight}>
               <TouchableOpacity
-                onPress={() => setSearchQuery('')}
-                hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+                onPress={handleOpenAddTopic}
+                style={styles.headerBtnPlus}
+                activeOpacity={0.8}
               >
-                <X size={15} color="#9B9BAF" />
+                <Plus size={20} color="#FFFFFF" />
               </TouchableOpacity>
-            )}
-          </View>
+            </View>
+          )}
         </View>
 
-        {/* Syllabus Contents */}
-        <View style={styles.mainContent}>
+        {/* Pill Tab Switcher: SYLLABUS | QUIZZES */}
+        <View style={styles.learnTabsRow}>
+          <TouchableOpacity
+            style={[styles.learnTabPill, activeLearnTab === 'syllabus' && styles.learnTabPillActive]}
+            onPress={() => {
+              if (activeLearnTab !== 'syllabus') {
+                Haptics.selectionAsync().catch(() => {});
+                setActiveLearnTab('syllabus');
+              }
+            }}
+            activeOpacity={0.8}
+          >
+            <BookOpen
+              size={14}
+              color={activeLearnTab === 'syllabus' ? '#FFFFFF' : '#64748B'}
+              style={{ marginRight: 6 }}
+            />
+            <Text style={[styles.learnTabText, activeLearnTab === 'syllabus' && styles.learnTabTextActive]}>
+              SYLLABUS
+            </Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            style={[styles.learnTabPill, activeLearnTab === 'quizzes' && styles.learnTabPillActive]}
+            onPress={() => {
+              if (activeLearnTab !== 'quizzes') {
+                Haptics.selectionAsync().catch(() => {});
+                setActiveLearnTab('quizzes');
+              }
+            }}
+            activeOpacity={0.8}
+          >
+            <Zap
+              size={14}
+              color={activeLearnTab === 'quizzes' ? '#FDE047' : '#64748B'}
+              fill={activeLearnTab === 'quizzes' ? '#FDE047' : 'none'}
+              style={{ marginRight: 6 }}
+            />
+            <Text style={[styles.learnTabText, activeLearnTab === 'quizzes' && styles.learnTabTextActive]}>
+              QUIZZES
+            </Text>
+            <View style={[styles.quizNewBadge, activeLearnTab === 'quizzes' && styles.quizNewBadgeActive]}>
+              <Text style={[styles.quizNewBadgeText, activeLearnTab === 'quizzes' && styles.quizNewBadgeTextActive]}>
+                PYQ
+              </Text>
+            </View>
+          </TouchableOpacity>
+        </View>
+
+        {activeLearnTab === 'quizzes' ? (
+          <View style={styles.mainContent}>
+            <QuizHubView embedded />
+          </View>
+        ) : (
+          <>
+            {/* Keyword Search bar */}
+            <View style={styles.searchBarContainer}>
+              <View style={styles.searchBarWrapper}>
+                <Search size={16} color="#9B9BAF" />
+                <TextInput
+                  style={styles.searchTextInput}
+                  value={searchQuery}
+                  onChangeText={setSearchQuery}
+                  placeholder="Search subjects, chapters, topics..."
+                  placeholderTextColor="#9B9BAF"
+                  clearButtonMode="while-editing"
+                />
+                {searchQuery.length > 0 && (
+                  <TouchableOpacity
+                    onPress={() => setSearchQuery('')}
+                    hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+                  >
+                    <X size={15} color="#9B9BAF" />
+                  </TouchableOpacity>
+                )}
+              </View>
+            </View>
+
+            {/* Syllabus Contents */}
+            <View style={styles.mainContent}>
           {syllabusQuery.isLoading ? (
             <View style={styles.listScroll}>
               <Skeleton width="100%" height={100} borderRadius={16} style={{ marginBottom: 12, marginTop: 12 }} />
@@ -1875,6 +1936,8 @@ export default function SyllabusScreen(): React.JSX.Element {
             </View>
           )}
         </View>
+          </>
+        )}
       </SafeAreaView>
 
       {/* Manage & Add Target Goals Modal (Directly inside Syllabus) */}
@@ -2303,6 +2366,61 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.2,
     shadowRadius: 4,
     elevation: 3,
+  },
+  learnTabsRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: '#EBEAE5',
+    marginHorizontal: 20,
+    borderRadius: 20,
+    padding: 4,
+    marginBottom: 12,
+  },
+  learnTabPill: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 9,
+    borderRadius: 16,
+    backgroundColor: 'transparent',
+  },
+  learnTabPillActive: {
+    backgroundColor: '#1E1B4B',
+    shadowColor: '#1E1B4B',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.22,
+    shadowRadius: 5,
+    elevation: 3,
+  },
+  learnTabText: {
+    fontSize: 12,
+    fontFamily: 'DMSans-Bold',
+    color: '#64748B',
+    letterSpacing: 0.8,
+    fontWeight: '700',
+  },
+  learnTabTextActive: {
+    color: '#FFFFFF',
+  },
+  quizNewBadge: {
+    backgroundColor: '#F1F5F9',
+    paddingHorizontal: 6,
+    paddingVertical: 2,
+    borderRadius: 6,
+    marginLeft: 6,
+  },
+  quizNewBadgeActive: {
+    backgroundColor: 'rgba(255, 255, 255, 0.2)',
+  },
+  quizNewBadgeText: {
+    fontSize: 9,
+    fontFamily: 'DMMono-Medium',
+    fontWeight: '800',
+    color: '#475569',
+  },
+  quizNewBadgeTextActive: {
+    color: '#FDE047',
   },
   searchBarContainer: {
     paddingHorizontal: 20,
@@ -3629,5 +3747,64 @@ const styles = StyleSheet.create({
     fontSize: 15,
     fontWeight: '600',
     marginTop: 16,
+  },
+  // Quiz Hub Banner Styles
+  quizHubBannerCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    backgroundColor: '#FFFFFF',
+    borderRadius: 16,
+    padding: 14,
+    borderWidth: 1,
+    borderColor: '#EAE8FD',
+    marginTop: 12,
+    marginBottom: 4,
+    shadowColor: '#5B4FE8',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.06,
+    shadowRadius: 6,
+    elevation: 2,
+  },
+  quizHubBannerLeft: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    flex: 1,
+    marginRight: 8,
+  },
+  quizHubIconBadge: {
+    width: 38,
+    height: 38,
+    borderRadius: 12,
+    backgroundColor: '#EAE8FD',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginRight: 12,
+  },
+  quizHubTextContainer: {
+    flex: 1,
+  },
+  quizHubTagRow: {
+    flexDirection: 'row',
+    marginBottom: 2,
+  },
+  quizHubTagText: {
+    fontSize: 9,
+    fontFamily: 'DMSans-Bold',
+    fontWeight: '700',
+    color: '#5B4FE8',
+    letterSpacing: 0.6,
+  },
+  quizHubTitleText: {
+    fontSize: 14,
+    fontFamily: 'DMSans-Bold',
+    fontWeight: '700',
+    color: '#17172A',
+  },
+  quizHubSubtitleText: {
+    fontSize: 11,
+    fontFamily: 'DMSans',
+    color: '#5C5C70',
+    marginTop: 1,
   },
 });

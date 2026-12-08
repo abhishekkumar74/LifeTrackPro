@@ -112,12 +112,12 @@ export { calculateFocusLevel };
 
 const REWARD_THEMES = [
   { id: 'default', name: 'Indigo Core', color: '#5B4FE8', requiredLevel: 1, requiredXp: 0, desc: 'Clean default indigo focus theme' },
-  { id: 'mint', name: 'Emerald Calm', color: '#00B894', requiredLevel: 2, requiredXp: 300, desc: 'Soothing mint green for calm focus' },
-  { id: 'sunset', name: 'Warm Ember', color: '#FF5E62', requiredLevel: 3, requiredXp: 750, desc: 'Energizing sunset gradient vibe' },
-  { id: 'rose_gold', name: 'Rose Elegance', color: '#FDA4AF', requiredLevel: 4, requiredXp: 1500, desc: 'Sophisticated aesthetic rose-gold hue' },
-  { id: 'gold', name: 'Golden Prestige', color: '#E8A020', requiredLevel: 5, requiredXp: 3000, desc: 'Elite gold theme for master focusers' },
-  { id: 'nebula', name: 'Cosmic Nebula', color: '#D946EF', requiredLevel: 6, requiredXp: 6000, desc: 'Deep ultraviolet nebula glow' },
-  { id: 'obsidian', name: 'Stealth Obsidian', color: '#475569', requiredLevel: 7, requiredXp: 12000, desc: 'Ultimate monochrome deep focus theme' },
+  { id: 'mint', name: 'Emerald Calm', color: '#00B894', requiredLevel: 2, requiredXp: 500, desc: 'Soothing mint green for calm focus' },
+  { id: 'sunset', name: 'Warm Ember', color: '#FF5E62', requiredLevel: 3, requiredXp: 1500, desc: 'Energizing sunset gradient vibe' },
+  { id: 'rose_gold', name: 'Rose Elegance', color: '#FDA4AF', requiredLevel: 4, requiredXp: 3500, desc: 'Sophisticated aesthetic rose-gold hue' },
+  { id: 'gold', name: 'Golden Prestige', color: '#E8A020', requiredLevel: 5, requiredXp: 7000, desc: 'Elite gold theme for master focusers' },
+  { id: 'nebula', name: 'Cosmic Nebula', color: '#D946EF', requiredLevel: 6, requiredXp: 15000, desc: 'Deep ultraviolet nebula glow' },
+  { id: 'obsidian', name: 'Stealth Obsidian', color: '#475569', requiredLevel: 7, requiredXp: 30000, desc: 'Ultimate monochrome deep focus theme' },
 ] as const;
 
 // Custom Components

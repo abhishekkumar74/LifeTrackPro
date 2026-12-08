@@ -1,0 +1,434 @@
+[
+  {
+    "question_number": 1,
+    "subject": "Quantitative Aptitude",
+    "chapter": "Arithmetic (Percentage, Profit/Loss, SI/CI)",
+    "difficulty": "easy",
+    "question_text": "A and B can complete a work in 12 days and 18 days respectively. If they work together, in how many days will the entire work be completed?",
+    "options": [
+      {
+        "label": "A",
+        "text": "7.2 days"
+      },
+      {
+        "label": "B",
+        "text": "8.0 days"
+      },
+      {
+        "label": "C",
+        "text": "6.5 days"
+      },
+      {
+        "label": "D",
+        "text": "9.0 days"
+      }
+    ],
+    "correct_option": "A",
+    "explanation": "Combined 1-day work = (1/12) + (1/18) = (3 + 2) / 36 = 5/36. Total days required = 36 / 5 = 7.2 days."
+  },
+  {
+    "question_number": 2,
+    "subject": "Quantitative Aptitude",
+    "chapter": "Arithmetic (Percentage, Profit/Loss, SI/CI)",
+    "difficulty": "medium",
+    "question_text": "Two trains of lengths 140 m and 160 m run on parallel tracks. When moving in opposite directions, they pass each other in 6 seconds. If one train travels at 80 km/h, what is the speed of the other train?",
+    "options": [
+      {
+        "label": "A",
+        "text": "100 km/h"
+      },
+      {
+        "label": "B",
+        "text": "90 km/h"
+      },
+      {
+        "label": "C",
+        "text": "110 km/h"
+      },
+      {
+        "label": "D",
+        "text": "120 km/h"
+      }
+    ],
+    "correct_option": "A",
+    "explanation": "Relative speed = (Total distance) / Time = (140 + 160) m / 6 s = 300 / 6 = 50 m/s = 50 * (18/5) = 180 km/h. Since they move in opposite directions, S1 + S2 = 180 km/h => S2 = 180 - 80 = 100 km/h."
+  },
+  {
+    "question_number": 3,
+    "subject": "Quantitative Aptitude",
+    "chapter": "Algebra & Number System",
+    "difficulty": "medium",
+    "question_text": "If a + b + c = 0, what is the value of (a^2 / bc) + (b^2 / ca) + (c^2 / ab)?",
+    "options": [
+      {
+        "label": "A",
+        "text": "3"
+      },
+      {
+        "label": "B",
+        "text": "0"
+      },
+      {
+        "label": "C",
+        "text": "1"
+      },
+      {
+        "label": "D",
+        "text": "-3"
+      }
+    ],
+    "correct_option": "A",
+    "explanation": "Taking LCM: (a^3 + b^3 + c^3) / (abc). When a + b + c = 0, a^3 + b^3 + c^3 = 3abc. Thus 3abc / abc = 3."
+  },
+  {
+    "question_number": 4,
+    "subject": "Quantitative Aptitude",
+    "chapter": "Geometry & Mensuration",
+    "difficulty": "medium",
+    "question_text": "A chord of length 16 cm is drawn in a circle of radius 10 cm. Find the perpendicular distance of the chord from the center of the circle.",
+    "options": [
+      {
+        "label": "A",
+        "text": "6 cm"
+      },
+      {
+        "label": "B",
+        "text": "8 cm"
+      },
+      {
+        "label": "C",
+        "text": "4 cm"
+      },
+      {
+        "label": "D",
+        "text": "5 cm"
+      }
+    ],
+    "correct_option": "A",
+    "explanation": "The perpendicular from the center to a chord bisects the chord. Half-chord length = 16 / 2 = 8 cm. By Pythagoras theorem, distance d = sqrt(10^2 - 8^2) = sqrt(100 - 64) = sqrt(36) = 6 cm."
+  },
+  {
+    "question_number": 5,
+    "subject": "Quantitative Aptitude",
+    "chapter": "Trigonometry & DI",
+    "difficulty": "easy",
+    "question_text": "What is the value of (tan 45° + cot 45°) / (sec 60°)?",
+    "options": [
+      {
+        "label": "A",
+        "text": "1"
+      },
+      {
+        "label": "B",
+        "text": "2"
+      },
+      {
+        "label": "C",
+        "text": "0.5"
+      },
+      {
+        "label": "D",
+        "text": "sqrt(3)"
+      }
+    ],
+    "correct_option": "A",
+    "explanation": "tan 45° = 1, cot 45° = 1, sec 60° = 2. Value = (1 + 1) / 2 = 2 / 2 = 1."
+  },
+  {
+    "question_number": 6,
+    "subject": "General Intelligence & Reasoning",
+    "chapter": "Analogies & Classification",
+    "difficulty": "easy",
+    "question_text": "Find the odd word out from the given alternatives:\n(A) Copper  (B) Zinc  (C) Brass  (D) Aluminum",
+    "options": [
+      {
+        "label": "A",
+        "text": "Brass"
+      },
+      {
+        "label": "B",
+        "text": "Copper"
+      },
+      {
+        "label": "C",
+        "text": "Zinc"
+      },
+      {
+        "label": "D",
+        "text": "Aluminum"
+      }
+    ],
+    "correct_option": "A",
+    "explanation": "Brass is an alloy (Copper + Zinc), whereas Copper, Zinc, and Aluminum are pure elemental metals."
+  },
+  {
+    "question_number": 7,
+    "subject": "General Intelligence & Reasoning",
+    "chapter": "Series Completion (Number, Letter)",
+    "difficulty": "medium",
+    "question_text": "Complete the letter series:\nB, E, I, N, T, ?",
+    "options": [
+      {
+        "label": "A",
+        "text": "A"
+      },
+      {
+        "label": "B",
+        "text": "Z"
+      },
+      {
+        "label": "C",
+        "text": "Y"
+      },
+      {
+        "label": "D",
+        "text": "B"
+      }
+    ],
+    "correct_option": "A",
+    "explanation": "Letter positions: B(2), E(5), I(9), N(14), T(20). Differences: +3, +4, +5, +6. Next difference is +7: 20 + 7 = 27 = 26 + 1 = A."
+  },
+  {
+    "question_number": 8,
+    "subject": "General Intelligence & Reasoning",
+    "chapter": "Coding-Decoding & Blood Relations",
+    "difficulty": "hard",
+    "question_text": "Pointing to a photograph, a woman says, 'He is the son of the only brother of my mother's husband.' How is the person in the photograph related to the woman?",
+    "options": [
+      {
+        "label": "A",
+        "text": "Cousin"
+      },
+      {
+        "label": "B",
+        "text": "Brother"
+      },
+      {
+        "label": "C",
+        "text": "Uncle"
+      },
+      {
+        "label": "D",
+        "text": "Nephew"
+      }
+    ],
+    "correct_option": "A",
+    "explanation": "'My mother's husband' = woman's Father. 'Only brother of my father' = woman's paternal Uncle. 'Son of my paternal uncle' = woman's Cousin (paternal)."
+  },
+  {
+    "question_number": 9,
+    "subject": "General Intelligence & Reasoning",
+    "chapter": "Syllogism & Venn Diagrams",
+    "difficulty": "medium",
+    "question_text": "Which of the following Venn diagrams best represents the relationship among:\n'Doctors, Surgeons, and Musicians'?",
+    "options": [
+      {
+        "label": "A",
+        "text": "One concentric circle inside another (Surgeons inside Doctors) with Musicians intersecting both"
+      },
+      {
+        "label": "B",
+        "text": "Three mutually disjoint circles"
+      },
+      {
+        "label": "C",
+        "text": "Three concentric circles"
+      },
+      {
+        "label": "D",
+        "text": "Two disjoint circles inside a third larger circle"
+      }
+    ],
+    "correct_option": "A",
+    "explanation": "All surgeons are doctors (Surgeons is a subset of Doctors). Some doctors and surgeons can also be musicians, so the Musicians circle intersects both."
+  },
+  {
+    "question_number": 10,
+    "subject": "English Comprehension",
+    "chapter": "Grammar Rules & Error Spotting",
+    "difficulty": "medium",
+    "question_text": "Select the sentence with correct subject-verb agreement:",
+    "options": [
+      {
+        "label": "A",
+        "text": "Each of the candidates was given a unique enrollment identifier."
+      },
+      {
+        "label": "B",
+        "text": "Each of the candidates were given a unique enrollment identifier."
+      },
+      {
+        "label": "C",
+        "text": "Each of the candidate was given a unique enrollment identifier."
+      },
+      {
+        "label": "D",
+        "text": "Each of the candidates have been given an unique enrollment identifier."
+      }
+    ],
+    "correct_option": "A",
+    "explanation": "'Each' is an indefinite singular pronoun and takes a singular verb 'was'. 'Candidates' is in the prepositional phrase 'of the candidates'."
+  },
+  {
+    "question_number": 11,
+    "subject": "English Comprehension",
+    "chapter": "Vocabulary & Idioms",
+    "difficulty": "easy",
+    "question_text": "Select the most appropriate antonym of the given word:\nCANDID",
+    "options": [
+      {
+        "label": "A",
+        "text": "Deceitful"
+      },
+      {
+        "label": "B",
+        "text": "Frank"
+      },
+      {
+        "label": "C",
+        "text": "Honest"
+      },
+      {
+        "label": "D",
+        "text": "Outspoken"
+      }
+    ],
+    "correct_option": "A",
+    "explanation": "'Candid' means truthful, frank, and straightforward. Its antonym is 'deceitful', secretive, or disingenuous."
+  },
+  {
+    "question_number": 12,
+    "subject": "English Comprehension",
+    "chapter": "Vocabulary & Idioms",
+    "difficulty": "medium",
+    "question_text": "Select the correctly spelt word:",
+    "options": [
+      {
+        "label": "A",
+        "text": "Conscientious"
+      },
+      {
+        "label": "B",
+        "text": "Conscensious"
+      },
+      {
+        "label": "C",
+        "text": "Conscintious"
+      },
+      {
+        "label": "D",
+        "text": "Conscientous"
+      }
+    ],
+    "correct_option": "A",
+    "explanation": "The correct spelling is 'Conscientious' (wishing to do one's work or duty thoroughly and diligently)."
+  },
+  {
+    "question_number": 13,
+    "subject": "General Awareness",
+    "chapter": "History & Polity",
+    "difficulty": "easy",
+    "question_text": "Which Constitutional Amendment Act reduced the voting age from 21 years to 18 years in India?",
+    "options": [
+      {
+        "label": "A",
+        "text": "61st Amendment Act, 1988"
+      },
+      {
+        "label": "B",
+        "text": "42nd Amendment Act, 1976"
+      },
+      {
+        "label": "C",
+        "text": "44th Amendment Act, 1978"
+      },
+      {
+        "label": "D",
+        "text": "73rd Amendment Act, 1992"
+      }
+    ],
+    "correct_option": "A",
+    "explanation": "The 61st Constitutional Amendment Act, 1988 amended Article 326 to reduce the voting age for the Lok Sabha and Legislative Assemblies from 21 to 18 years."
+  },
+  {
+    "question_number": 14,
+    "subject": "General Awareness",
+    "chapter": "History & Polity",
+    "difficulty": "medium",
+    "question_text": "Who founded the 'Arya Samaj' in Bombay in the year 1875?",
+    "options": [
+      {
+        "label": "A",
+        "text": "Swami Dayanand Saraswati"
+      },
+      {
+        "label": "B",
+        "text": "Raja Ram Mohan Roy"
+      },
+      {
+        "label": "C",
+        "text": "Swami Vivekananda"
+      },
+      {
+        "label": "D",
+        "text": "Ishwar Chandra Vidyasagar"
+      }
+    ],
+    "correct_option": "A",
+    "explanation": "Swami Dayanand Saraswati founded the Arya Samaj in 1875, advocating the return to the Vedas with the slogan 'Go back to the Vedas'."
+  },
+  {
+    "question_number": 15,
+    "subject": "General Awareness",
+    "chapter": "Science & Geography",
+    "difficulty": "medium",
+    "question_text": "Which gas is responsible for the characteristic pungent smell of rotten eggs?",
+    "options": [
+      {
+        "label": "A",
+        "text": "Hydrogen Sulphide (H2S)"
+      },
+      {
+        "label": "B",
+        "text": "Sulphur Dioxide (SO2)"
+      },
+      {
+        "label": "C",
+        "text": "Ammonia (NH3)"
+      },
+      {
+        "label": "D",
+        "text": "Carbon Monoxide (CO)"
+      }
+    ],
+    "correct_option": "A",
+    "explanation": "Hydrogen Sulphide (H2S) is a colorless chalcogen-hydride gas with the characteristic foul odor of rotten eggs."
+  },
+  {
+    "question_number": 16,
+    "subject": "General Awareness",
+    "chapter": "Current Affairs GK",
+    "difficulty": "easy",
+    "question_text": "The 'Sattriya' classical dance form originated in which Indian state?",
+    "options": [
+      {
+        "label": "A",
+        "text": "Assam"
+      },
+      {
+        "label": "B",
+        "text": "Kerala"
+      },
+      {
+        "label": "C",
+        "text": "Odisha"
+      },
+      {
+        "label": "D",
+        "text": "Manipur"
+      }
+    ],
+    "correct_option": "A",
+    "explanation": "Sattriya dance was introduced in the 15th century AD by the great Vaishnava saint and reformer Srimanta Sankaradeva in Assam."
+  }
+]

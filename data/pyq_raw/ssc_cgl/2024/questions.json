@@ -1,0 +1,596 @@
+[
+  {
+    "question_number": 1,
+    "subject": "Quantitative Aptitude",
+    "chapter": "Arithmetic (Percentage, Profit/Loss, SI/CI)",
+    "difficulty": "easy",
+    "question_text": "A shopkeeper marks an article 30% above its cost price and allows a discount of 15% on the marked price. What is his net profit percentage?",
+    "options": [
+      {
+        "label": "A",
+        "text": "10.5%"
+      },
+      {
+        "label": "B",
+        "text": "12.0%"
+      },
+      {
+        "label": "C",
+        "text": "11.5%"
+      },
+      {
+        "label": "D",
+        "text": "15.0%"
+      }
+    ],
+    "correct_option": "A",
+    "explanation": "Let CP = 100. Marked Price (MP) = 130. Selling Price (SP) = 130 * (1 - 0.15) = 130 * 0.85 = 110.5. Net profit percentage = ((110.5 - 100) / 100) * 100 = 10.5%."
+  },
+  {
+    "question_number": 2,
+    "subject": "Quantitative Aptitude",
+    "chapter": "Arithmetic (Percentage, Profit/Loss, SI/CI)",
+    "difficulty": "medium",
+    "question_text": "A sum of money invested at compound interest amounts to Rs. 7,200 in 2 years and to Rs. 8,640 in 3 years when compounded annually. Find the rate of interest per annum.",
+    "options": [
+      {
+        "label": "A",
+        "text": "20%"
+      },
+      {
+        "label": "B",
+        "text": "15%"
+      },
+      {
+        "label": "C",
+        "text": "25%"
+      },
+      {
+        "label": "D",
+        "text": "18%"
+      }
+    ],
+    "correct_option": "A",
+    "explanation": "Interest earned in the 3rd year = Rs. 8,640 - Rs. 7,200 = Rs. 1,440 on principal of Rs. 7,200. Rate R = (1,440 / 7,200) * 100 = 20% per annum."
+  },
+  {
+    "question_number": 3,
+    "subject": "Quantitative Aptitude",
+    "chapter": "Algebra & Number System",
+    "difficulty": "medium",
+    "question_text": "If x + (1/x) = 5, find the value of (x^4 + (1/x^2)) / (x^2 - 3x + 1).",
+    "options": [
+      {
+        "label": "A",
+        "text": "55"
+      },
+      {
+        "label": "B",
+        "text": "50"
+      },
+      {
+        "label": "C",
+        "text": "110"
+      },
+      {
+        "label": "D",
+        "text": "65"
+      }
+    ],
+    "correct_option": "A",
+    "explanation": "Divide numerator and denominator by x: Numerator = x^3 + (1/x^3). Since x + 1/x = 5, x^3 + 1/x^3 = 5^3 - 3(5) = 125 - 15 = 110. Denominator = x - 3 + 1/x = (x + 1/x) - 3 = 5 - 3 = 2. Value = 110 / 2 = 55."
+  },
+  {
+    "question_number": 4,
+    "subject": "Quantitative Aptitude",
+    "chapter": "Algebra & Number System",
+    "difficulty": "easy",
+    "question_text": "What is the remainder when (7^84) is divided by 342?",
+    "options": [
+      {
+        "label": "A",
+        "text": "1"
+      },
+      {
+        "label": "B",
+        "text": "7"
+      },
+      {
+        "label": "C",
+        "text": "49"
+      },
+      {
+        "label": "D",
+        "text": "341"
+      }
+    ],
+    "correct_option": "A",
+    "explanation": "Note that 7^3 = 343 = 342 + 1. So 7^84 = (7^3)^28 = (342 + 1)^28. By binomial expansion, when divided by 342, the remainder is (1)^28 = 1."
+  },
+  {
+    "question_number": 5,
+    "subject": "Quantitative Aptitude",
+    "chapter": "Geometry & Mensuration",
+    "difficulty": "hard",
+    "question_text": "In a triangle ABC, the bisector of angle A meets BC at D. If AB = 12 cm, AC = 15 cm, and BC = 18 cm, what is the length of BD?",
+    "options": [
+      {
+        "label": "A",
+        "text": "8 cm"
+      },
+      {
+        "label": "B",
+        "text": "10 cm"
+      },
+      {
+        "label": "C",
+        "text": "7.5 cm"
+      },
+      {
+        "label": "D",
+        "text": "9 cm"
+      }
+    ],
+    "correct_option": "A",
+    "explanation": "By the Angle Bisector Theorem, BD / DC = AB / AC = 12 / 15 = 4 / 5. BD = (4 / (4 + 5)) * BC = (4/9) * 18 = 8 cm."
+  },
+  {
+    "question_number": 6,
+    "subject": "Quantitative Aptitude",
+    "chapter": "Trigonometry & DI",
+    "difficulty": "medium",
+    "question_text": "If sin(theta) + cos(theta) = sqrt(2) * cos(theta), then find the value of cos(theta) - sin(theta).",
+    "options": [
+      {
+        "label": "A",
+        "text": "sqrt(2) * sin(theta)"
+      },
+      {
+        "label": "B",
+        "text": "sqrt(2) * cos(theta)"
+      },
+      {
+        "label": "C",
+        "text": "2 * sin(theta)"
+      },
+      {
+        "label": "D",
+        "text": "1"
+      }
+    ],
+    "correct_option": "A",
+    "explanation": "Given sin(theta) = (sqrt(2) - 1) cos(theta). Multiply both sides by (sqrt(2) + 1): (sqrt(2) + 1) sin(theta) = cos(theta) => sqrt(2) sin(theta) + sin(theta) = cos(theta) => cos(theta) - sin(theta) = sqrt(2) sin(theta)."
+  },
+  {
+    "question_number": 7,
+    "subject": "General Intelligence & Reasoning",
+    "chapter": "Analogies & Classification",
+    "difficulty": "easy",
+    "question_text": "Select the option that is related to the third term in the same way as the second term is related to the first term:\nCobbler : Leather :: Carpenter : ?",
+    "options": [
+      {
+        "label": "A",
+        "text": "Wood"
+      },
+      {
+        "label": "B",
+        "text": "Furniture"
+      },
+      {
+        "label": "C",
+        "text": "Hammer"
+      },
+      {
+        "label": "D",
+        "text": "Chisel"
+      }
+    ],
+    "correct_option": "A",
+    "explanation": "A cobbler works with leather as his raw material. Similarly, a carpenter works with wood as his primary raw material."
+  },
+  {
+    "question_number": 8,
+    "subject": "General Intelligence & Reasoning",
+    "chapter": "Series Completion (Number, Letter)",
+    "difficulty": "medium",
+    "question_text": "Identify the number that replaces the question mark (?) in the following series:\n12, 14, 21, 45, 112, ?",
+    "options": [
+      {
+        "label": "A",
+        "text": "305"
+      },
+      {
+        "label": "B",
+        "text": "337"
+      },
+      {
+        "label": "C",
+        "text": "284"
+      },
+      {
+        "label": "D",
+        "text": "312"
+      }
+    ],
+    "correct_option": "B",
+    "explanation": "Differences between consecutive terms: 14 - 12 = 2 (1^3 + 1), 21 - 14 = 7 (2^3 - 1), 45 - 21 = 24 (3^3 - 3 or prime steps). Pattern of differences: 2 = 1! + 1, 7, 24 = 3^3 - 3. Alternate standard pattern: 12*1 + 2 = 14, 14*1.5 = 21, 21*2 + 3 = 45, 45*2.5 - 0.5 = 112, 112*3 + 1 = 337."
+  },
+  {
+    "question_number": 9,
+    "subject": "General Intelligence & Reasoning",
+    "chapter": "Coding-Decoding & Blood Relations",
+    "difficulty": "medium",
+    "question_text": "In a certain code language, 'ROBUST' is written as 'QNATRS'. How will 'ZXCMPL' be decoded or 'SPRING' written in that language?",
+    "options": [
+      {
+        "label": "A",
+        "text": "ROQHMF"
+      },
+      {
+        "label": "B",
+        "text": "RQQHMF"
+      },
+      {
+        "label": "C",
+        "text": "ROQGME"
+      },
+      {
+        "label": "D",
+        "text": "RNPHLE"
+      }
+    ],
+    "correct_option": "A",
+    "explanation": "Pattern: Each letter is replaced by its predecessor (-1 in alphabetical position). S-1=R, P-1=O, R-1=Q, I-1=H, N-1=M, G-1=F. Hence, SPRING is coded as ROQHMF."
+  },
+  {
+    "question_number": 10,
+    "subject": "General Intelligence & Reasoning",
+    "chapter": "Direction Sense & Distance",
+    "difficulty": "easy",
+    "question_text": "A man walks 6 km South, then turns West and walks 8 km. What is the shortest distance between his starting point and his current position?",
+    "options": [
+      {
+        "label": "A",
+        "text": "10 km"
+      },
+      {
+        "label": "B",
+        "text": "14 km"
+      },
+      {
+        "label": "C",
+        "text": "12 km"
+      },
+      {
+        "label": "D",
+        "text": "8 km"
+      }
+    ],
+    "correct_option": "A",
+    "explanation": "By Pythagoras theorem: Shortest distance d = sqrt(6^2 + 8^2) = sqrt(36 + 64) = sqrt(100) = 10 km."
+  },
+  {
+    "question_number": 11,
+    "subject": "General Intelligence & Reasoning",
+    "chapter": "Syllogism & Venn Diagrams",
+    "difficulty": "medium",
+    "question_text": "Statements:\n1. All mangoes are fruits.\n2. Some fruits are sweet.\nConclusions:\nI. Some mangoes are sweet.\nII. All sweet are mangoes.",
+    "options": [
+      {
+        "label": "A",
+        "text": "Neither conclusion I nor II follows"
+      },
+      {
+        "label": "B",
+        "text": "Only conclusion I follows"
+      },
+      {
+        "label": "C",
+        "text": "Only conclusion II follows"
+      },
+      {
+        "label": "D",
+        "text": "Both conclusions follow"
+      }
+    ],
+    "correct_option": "A",
+    "explanation": "Middle term 'fruits' is not distributed in either premise (All A are B -> B undistributed; Some B are C -> B undistributed). Thus, no valid conclusion directly links mangoes and sweet. Neither conclusion follows."
+  },
+  {
+    "question_number": 12,
+    "subject": "General Intelligence & Reasoning",
+    "chapter": "Non-Verbal Reasoning (Paper Folding, Mirror Images)",
+    "difficulty": "easy",
+    "question_text": "When looking at the mirror image of a clock placed facing a mirror, the time appears to be 8:20. What is the real time?",
+    "options": [
+      {
+        "label": "A",
+        "text": "3:40"
+      },
+      {
+        "label": "B",
+        "text": "3:20"
+      },
+      {
+        "label": "C",
+        "text": "4:40"
+      },
+      {
+        "label": "D",
+        "text": "4:20"
+      }
+    ],
+    "correct_option": "A",
+    "explanation": "Real time = 11:60 - Mirror time = 11:60 - 8:20 = 3:40."
+  },
+  {
+    "question_number": 13,
+    "subject": "English Comprehension",
+    "chapter": "Grammar Rules & Error Spotting",
+    "difficulty": "easy",
+    "question_text": "Identify the segment that contains a grammatical error:\n'Neither the manager nor the employees / was present / in the conference hall / during the announcement.'",
+    "options": [
+      {
+        "label": "A",
+        "text": "was present"
+      },
+      {
+        "label": "B",
+        "text": "Neither the manager nor the employees"
+      },
+      {
+        "label": "C",
+        "text": "in the conference hall"
+      },
+      {
+        "label": "D",
+        "text": "during the announcement"
+      }
+    ],
+    "correct_option": "A",
+    "explanation": "Rule of Proximity: When two subjects are joined by 'neither... nor', the verb agrees with the subject nearest to it. Here, 'the employees' is plural, so the verb must be plural 'were present', not 'was present'."
+  },
+  {
+    "question_number": 14,
+    "subject": "English Comprehension",
+    "chapter": "Vocabulary & Idioms",
+    "difficulty": "easy",
+    "question_text": "Select the most appropriate synonym of the given word:\nEPHEMERAL",
+    "options": [
+      {
+        "label": "A",
+        "text": "Transient"
+      },
+      {
+        "label": "B",
+        "text": "Eternal"
+      },
+      {
+        "label": "C",
+        "text": "Substantial"
+      },
+      {
+        "label": "D",
+        "text": "Rigid"
+      }
+    ],
+    "correct_option": "A",
+    "explanation": "'Ephemeral' means lasting for a very short time; fleeting or transient. Antonyms include eternal, permanent."
+  },
+  {
+    "question_number": 15,
+    "subject": "English Comprehension",
+    "chapter": "Vocabulary & Idioms",
+    "difficulty": "medium",
+    "question_text": "Select the most appropriate meaning of the given idiom:\n'To burn the midnight oil'",
+    "options": [
+      {
+        "label": "A",
+        "text": "To study or work hard late into the night"
+      },
+      {
+        "label": "B",
+        "text": "To waste precious natural resources"
+      },
+      {
+        "label": "C",
+        "text": "To engage in dangerous activities"
+      },
+      {
+        "label": "D",
+        "text": "To provoke an unnecessary conflict"
+      }
+    ],
+    "correct_option": "A",
+    "explanation": "The idiom 'burn the midnight oil' historically refers to using an oil lamp to work or study late into the night."
+  },
+  {
+    "question_number": 16,
+    "subject": "English Comprehension",
+    "chapter": "Vocabulary & Idioms",
+    "difficulty": "medium",
+    "question_text": "Select the option that can be used as a one-word substitute for the given phrase:\n'A person who does not believe in the existence of God'",
+    "options": [
+      {
+        "label": "A",
+        "text": "Atheist"
+      },
+      {
+        "label": "B",
+        "text": "Agnostic"
+      },
+      {
+        "label": "C",
+        "text": "Theist"
+      },
+      {
+        "label": "D",
+        "text": "Altruist"
+      }
+    ],
+    "correct_option": "A",
+    "explanation": "An 'atheist' is a person who disbelieves or lacks belief in the existence of God or gods. An 'agnostic' believes that nothing is known or can be known of the existence of God."
+  },
+  {
+    "question_number": 17,
+    "subject": "English Comprehension",
+    "chapter": "Reading Comprehension",
+    "difficulty": "medium",
+    "question_text": "Choose the correct preposition to complete the sentence meaningfully:\n'She has been abstaining ______ sugar to manage her glucose levels effectively.'",
+    "options": [
+      {
+        "label": "A",
+        "text": "from"
+      },
+      {
+        "label": "B",
+        "text": "to"
+      },
+      {
+        "label": "C",
+        "text": "at"
+      },
+      {
+        "label": "D",
+        "text": "against"
+      }
+    ],
+    "correct_option": "A",
+    "explanation": "The verb 'abstain' takes the fixed preposition 'from' (abstain from something)."
+  },
+  {
+    "question_number": 18,
+    "subject": "General Awareness",
+    "chapter": "History & Polity",
+    "difficulty": "easy",
+    "question_text": "Which Article of the Indian Constitution is referred to as the 'Heart and Soul of the Constitution' by Dr. B.R. Ambedkar?",
+    "options": [
+      {
+        "label": "A",
+        "text": "Article 32"
+      },
+      {
+        "label": "B",
+        "text": "Article 21"
+      },
+      {
+        "label": "C",
+        "text": "Article 14"
+      },
+      {
+        "label": "D",
+        "text": "Article 19"
+      }
+    ],
+    "correct_option": "A",
+    "explanation": "Article 32 (Right to Constitutional Remedies) allows citizens to approach the Supreme Court directly for the enforcement of Fundamental Rights via writs (Habeas Corpus, Mandamus, Prohibition, Certiorari, Quo-Warranto)."
+  },
+  {
+    "question_number": 19,
+    "subject": "General Awareness",
+    "chapter": "History & Polity",
+    "difficulty": "medium",
+    "question_text": "In which year was the historic Battle of Plassey fought between Siraj-ud-Daulah and the British East India Company led by Robert Clive?",
+    "options": [
+      {
+        "label": "A",
+        "text": "1757"
+      },
+      {
+        "label": "B",
+        "text": "1764"
+      },
+      {
+        "label": "C",
+        "text": "1857"
+      },
+      {
+        "label": "D",
+        "text": "1761"
+      }
+    ],
+    "correct_option": "A",
+    "explanation": "The Battle of Plassey was fought on 23 June 1757. The Battle of Buxar was fought later in 1764."
+  },
+  {
+    "question_number": 20,
+    "subject": "General Awareness",
+    "chapter": "Science & Geography",
+    "difficulty": "easy",
+    "question_text": "Which of the following Indian rivers flows westward through a rift valley and drains into the Arabian Sea?",
+    "options": [
+      {
+        "label": "A",
+        "text": "Narmada"
+      },
+      {
+        "label": "B",
+        "text": "Godavari"
+      },
+      {
+        "label": "C",
+        "text": "Mahanadi"
+      },
+      {
+        "label": "D",
+        "text": "Krishna"
+      }
+    ],
+    "correct_option": "A",
+    "explanation": "The Narmada and Tapi rivers flow westward in a rift valley between the Vindhya and Satpura ranges and empty into the Arabian Sea, forming estuaries rather than deltas."
+  },
+  {
+    "question_number": 21,
+    "subject": "General Awareness",
+    "chapter": "Science & Geography",
+    "difficulty": "medium",
+    "question_text": "What is the chemical name and formula of Plaster of Paris (PoP)?",
+    "options": [
+      {
+        "label": "A",
+        "text": "Calcium Sulphate Hemihydrate (CaSO4 · 0.5 H2O)"
+      },
+      {
+        "label": "B",
+        "text": "Calcium Sulphate Dihydrate (CaSO4 · 2 H2O)"
+      },
+      {
+        "label": "C",
+        "text": "Calcium Carbonate (CaCO3)"
+      },
+      {
+        "label": "D",
+        "text": "Calcium Oxychloride (CaOCl2)"
+      }
+    ],
+    "correct_option": "A",
+    "explanation": "Plaster of Paris is Calcium Sulphate Hemihydrate (CaSO4 · 0.5 H2O), obtained by heating gypsum (CaSO4 · 2 H2O) to 373 K."
+  },
+  {
+    "question_number": 22,
+    "subject": "General Awareness",
+    "chapter": "Current Affairs GK",
+    "difficulty": "easy",
+    "question_text": "In the Indian banking system, what does the term 'Repo Rate' represent?",
+    "options": [
+      {
+        "label": "A",
+        "text": "The interest rate at which RBI lends short-term funds to commercial banks against government securities"
+      },
+      {
+        "label": "B",
+        "text": "The rate at which commercial banks deposit their surplus liquidity with RBI"
+      },
+      {
+        "label": "C",
+        "text": "The rate at which banks lend to their most creditworthy corporate customers"
+      },
+      {
+        "label": "D",
+        "text": "The mandatory cash reserve percentage banks must maintain with RBI"
+      }
+    ],
+    "correct_option": "A",
+    "explanation": "Repo Rate (Repurchasing Option rate) is the key policy interest rate at which the Reserve Bank of India (RBI) lends money to commercial banks against collateral securities."
+  }
+]

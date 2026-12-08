@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useCallback } from 'react';
 import { View, Text, StyleSheet, ViewStyle, Platform } from 'react-native';
-import { getAdUnitId, isTestAdEnabled, isAdMobNativeModuleAvailable } from '@/lib/config/ads';
+import { getAdUnitId, isTestAdEnabled } from '@/lib/config/ads';
 import { AdManager } from './AdManager';
 
 interface AdBannerProps {
@@ -8,32 +8,54 @@ interface AdBannerProps {
   style?: ViewStyle;
 }
 
-export const AdBanner: React.FC<AdBannerProps> = ({
+const AD_REQUEST_OPTIONS = {
+  requestNonPersonalizedAdsOnly: false,
+};
+
+let CachedBannerAd: any = null;
+let CachedBannerAdSize: any = null;
+
+if (Platform.OS !== 'web') {
+  try {
+    const mobileAdsModule = require('react-native-google-mobile-ads');
+    CachedBannerAd = mobileAdsModule.BannerAd;
+    CachedBannerAdSize = mobileAdsModule.BannerAdSize;
+  } catch {
+    CachedBannerAd = null;
+    CachedBannerAdSize = null;
+  }
+}
+
+export const AdBanner: React.FC<AdBannerProps> = React.memo(({
   size,
   style,
 }) => {
   const [hasError, setHasError] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
 
+  const handleAdLoaded = useCallback(() => {
+    setIsLoaded(true);
+    setHasError(false);
+    if (__DEV__) {
+      console.log('[AdBanner] Banner ad loaded successfully.');
+    }
+  }, []);
+
+  const handleAdFailedToLoad = useCallback((error: any) => {
+    setHasError(true);
+    setIsLoaded(false);
+    if (__DEV__) {
+      console.warn('[AdBanner] Banner failed to load silently:', error?.message || error);
+    }
+  }, []);
+
   // If web, or ads suppressed, or failed to load, render nothing
-  if (Platform.OS === 'web' || !AdManager.canShowAds() || hasError) {
+  if (Platform.OS === 'web' || !AdManager.canShowAds() || hasError || !CachedBannerAd) {
     return null;
   }
 
-  let BannerAd: any = null;
-  let BannerAdSize: any = null;
-
-  try {
-    const mobileAdsModule = require('react-native-google-mobile-ads');
-    BannerAd = mobileAdsModule.BannerAd;
-    BannerAdSize = mobileAdsModule.BannerAdSize;
-  } catch (e) {
-    return null;
-  }
-
-  if (!BannerAd) return null;
-
-  const adSize = size || (BannerAdSize ? BannerAdSize.BANNER : 'BANNER');
+  const BannerAd = CachedBannerAd;
+  const adSize = size || (CachedBannerAdSize ? CachedBannerAdSize.BANNER : 'BANNER');
   const unitId = getAdUnitId('banner');
 
   return (
@@ -47,27 +69,13 @@ export const AdBanner: React.FC<AdBannerProps> = ({
       <BannerAd
         unitId={unitId}
         size={adSize}
-        requestOptions={{
-          requestNonPersonalizedAdsOnly: false,
-        }}
-        onAdLoaded={() => {
-          setIsLoaded(true);
-          setHasError(false);
-          if (__DEV__) {
-            console.log('[AdBanner] Banner ad loaded successfully.');
-          }
-        }}
-        onAdFailedToLoad={(error: any) => {
-          setHasError(true);
-          setIsLoaded(false);
-          if (__DEV__) {
-            console.warn('[AdBanner] Banner failed to load silently:', error?.message || error);
-          }
-        }}
+        requestOptions={AD_REQUEST_OPTIONS}
+        onAdLoaded={handleAdLoaded}
+        onAdFailedToLoad={handleAdFailedToLoad}
       />
     </View>
   );
-};
+});
 
 const styles = StyleSheet.create({
   container: {

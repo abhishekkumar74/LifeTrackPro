@@ -10,14 +10,13 @@ import {
   Platform,
   ActivityIndicator,
   Dimensions,
+  Image,
 } from 'react-native';
 import ViewShot from 'react-native-view-shot';
 import * as Haptics from 'expo-haptics';
 import { X, Share2, Copy, Flame, Clock, CheckSquare, Trophy, Sparkles, Check, ArrowRight } from 'lucide-react-native';
 import { CONFIG } from '@/constants/config';
-import { AppLogo } from '@/components/ui/AppLogo';
 import { Toast } from '@/components/shared/Toast';
-import { getReferralUrl } from '@/lib/utils/referral';
 
 // Safe dynamic loaders for optional native modules
 function getSharingModule() {
@@ -79,11 +78,10 @@ export const ShareableProgressModal: React.FC<ShareableProgressModalProps> = ({
   }, [visible]);
 
   const getStoreUrl = () => {
-    return getReferralUrl({
-      source: 'progress_card',
-      medium: 'social_share',
-      campaign: 'streak_progress',
-    });
+    if (Platform.OS === 'ios') {
+      return CONFIG.storeUrls.ios || 'https://apps.apple.com/app/lifetrack-pro/id6400000000';
+    }
+    return CONFIG.storeUrls.android || 'https://play.google.com/store/apps/details?id=com.lifetrackpro.app';
   };
 
   const showToast = (msg: string) => {
@@ -93,11 +91,36 @@ export const ShareableProgressModal: React.FC<ShareableProgressModalProps> = ({
     }, 2500);
   };
 
-  // Concise download link text to send alongside the card (no redundant stats because card has everything)
+  const periodMultiplier = selectedPeriod === 'month' ? 3.8 : selectedPeriod === 'all' ? 12.5 : 1;
+
+  const baseMinutes = metrics?.focusMinutes != null
+    ? metrics.focusMinutes
+    : Math.round((metrics?.focusHours || 0) * 60);
+
+  const mergedMetrics: ProgressMetrics = {
+    userName: metrics?.userName || 'Achiever',
+    category: metrics?.category || 'Student',
+    focusHours: metrics?.focusHours ? metrics.focusHours * periodMultiplier : 0,
+    focusMinutes: Math.round(baseMinutes * periodMultiplier),
+    habitStreak: metrics?.habitStreak ?? 0,
+    tasksDone: metrics?.tasksDone ? Math.round(metrics.tasksDone * periodMultiplier) : 0,
+    consistencyRate: metrics?.consistencyRate ?? 0,
+    bestDayName: metrics?.bestDayName,
+    bestDayHours: metrics?.bestDayHours,
+    bestDayMinutes: metrics?.bestDayMinutes != null
+      ? metrics.bestDayMinutes
+      : Math.round((metrics?.bestDayHours || 0) * 60),
+  };
+
+  const categoryText = mergedMetrics.category ? mergedMetrics.category.replace('_', ' ').toUpperCase() : 'STUDENT';
   const periodLabel = selectedPeriod === 'week' ? 'This Week' : selectedPeriod === 'month' ? 'This Month' : 'All-Time';
 
+  // Clean, human caption without AI-emoji clutter (like Paytm / Duolingo / Spotify)
   const getShareText = () => {
-    return `Track your goals & daily consistency with me on LifeTrack Pro:\n${getStoreUrl()}`;
+    const storeUrl = getStoreUrl();
+    const streakSuffix = mergedMetrics.habitStreak > 1 ? ` (${mergedMetrics.habitStreak}-day streak)` : '';
+
+    return `Here's my study progress on LifeTrack Pro${streakSuffix}.\n\nTrack your daily focus and study habits with me:\n${storeUrl}`;
   };
 
   const handleCopyCaption = async () => {
@@ -222,7 +245,7 @@ export const ShareableProgressModal: React.FC<ShareableProgressModalProps> = ({
 
   const getCardBorderColor = () => {
     switch (selectedTheme) {
-      case 'parchment': return 'rgba(232, 88, 88, 0.4)';
+      case 'parchment': return '#E2D7C7';
       case 'indigo': return '#4639C9';
       default: return '#2C2C46';
     }
@@ -270,28 +293,16 @@ export const ShareableProgressModal: React.FC<ShareableProgressModalProps> = ({
     }
   };
 
-  const periodMultiplier = selectedPeriod === 'month' ? 3.8 : selectedPeriod === 'all' ? 12.5 : 1;
-
-  const baseMinutes = metrics?.focusMinutes != null
-    ? metrics.focusMinutes
-    : Math.round((metrics?.focusHours || 0) * 60);
-
-  const mergedMetrics: ProgressMetrics = {
-    userName: metrics?.userName || 'Achiever',
-    category: metrics?.category || 'Student',
-    focusHours: metrics?.focusHours ? metrics.focusHours * periodMultiplier : 0,
-    focusMinutes: Math.round(baseMinutes * periodMultiplier),
-    habitStreak: metrics?.habitStreak ?? 0,
-    tasksDone: metrics?.tasksDone ? Math.round(metrics.tasksDone * periodMultiplier) : 0,
-    consistencyRate: metrics?.consistencyRate ?? 0,
-    bestDayName: metrics?.bestDayName,
-    bestDayHours: metrics?.bestDayHours,
-    bestDayMinutes: metrics?.bestDayMinutes != null
-      ? metrics.bestDayMinutes
-      : Math.round((metrics?.bestDayHours || 0) * 60),
+  const getBrandLogoSource = () => {
+    switch (selectedTheme) {
+      case 'parchment':
+        return require('@/assets/images/lifetrack-logo-dark.png');
+      case 'indigo':
+        return require('@/assets/images/lifetrack-logo-indigo.png');
+      default:
+        return require('@/assets/images/lifetrack-logo-light.png');
+    }
   };
-
-  const categoryText = mergedMetrics.category ? mergedMetrics.category.replace('_', ' ').toUpperCase() : 'STUDENT';
 
   return (
     <Modal
@@ -304,10 +315,7 @@ export const ShareableProgressModal: React.FC<ShareableProgressModalProps> = ({
         <View style={styles.sheetContainer}>
           {/* Header */}
           <View style={styles.sheetHeader}>
-            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-              <Sparkles size={18} color="#5B4FE8" />
-              <Text style={styles.sheetTitle}>Share Progress</Text>
-            </View>
+            <Text style={styles.sheetTitle}>Share Progress</Text>
             <TouchableOpacity
               onPress={onClose}
               style={styles.closeBtn}
@@ -369,17 +377,15 @@ export const ShareableProgressModal: React.FC<ShareableProgressModalProps> = ({
                 style={[
                   styles.cardPreview,
                   { backgroundColor: getCardBg(), borderColor: getCardBorderColor() },
-                  selectedTheme === 'parchment' && styles.cardParchmentBorder,
                 ]}
               >
                 {/* Brand Header */}
                 <View style={styles.cardHeader}>
-                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-                    <AppLogo size={28} variant={selectedTheme === 'parchment' ? 'light' : 'dark'} />
-                    <Text style={[styles.cardBrandTitle, { color: getTextColor() }]}>
-                      Life<Text style={{ color: selectedTheme === 'indigo' ? '#FFD700' : '#5B4FE8' }}>Track</Text> PRO
-                    </Text>
-                  </View>
+                  <Image
+                    source={getBrandLogoSource()}
+                    style={styles.cardBrandLogo}
+                    resizeMode="contain"
+                  />
                   <View style={[styles.cardBadge, getBadgeStyle()]}>
                     <Text style={[styles.cardBadgeText, { color: getBadgeTextColor() }]}>{categoryText}</Text>
                   </View>
@@ -465,9 +471,8 @@ export const ShareableProgressModal: React.FC<ShareableProgressModalProps> = ({
                       { color: selectedTheme === 'indigo' ? '#FFD700' : selectedTheme === 'parchment' ? '#5B4FE8' : '#00B894' },
                     ]}
                     numberOfLines={1}
-                    adjustsFontSizeToFit
                   >
-                    play.google.com/store/apps/details?id=com.lifetrackpro.app
+                    lifetrackpro.in
                   </Text>
                 </View>
               </ViewShot>
@@ -639,20 +644,15 @@ const styles = StyleSheet.create({
     shadowRadius: 12,
     elevation: 6,
   },
-  cardParchmentBorder: {
-    borderLeftWidth: 3,
-    borderLeftColor: 'rgba(232, 88, 88, 0.5)',
-  },
   cardHeader: {
     flexDirection: 'row',
     justifyContent: 'space-between',
     alignItems: 'center',
     marginBottom: 16,
   },
-  cardBrandTitle: {
-    fontFamily: 'DMSans-Bold',
-    fontSize: 16,
-    fontWeight: '700',
+  cardBrandLogo: {
+    width: 135,
+    height: 24,
   },
   cardBadge: {
     backgroundColor: 'rgba(255, 255, 255, 0.15)',
@@ -729,7 +729,8 @@ const styles = StyleSheet.create({
   },
   cardFooterUrl: {
     fontFamily: 'DMMono',
-    fontSize: 9.5,
+    fontSize: 11,
+    letterSpacing: 0.5,
     color: '#00B894',
     fontWeight: '700',
     textAlign: 'center',

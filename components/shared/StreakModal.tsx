@@ -31,6 +31,7 @@ import {
   getStreakShieldCount,
   setStreakShieldCount,
   MAX_STREAK_SHIELDS,
+  STREAK_SHIELD_XP_COST,
 } from '@/lib/utils/focus-rewards';
 import { useAuthStore } from '@/lib/store/auth.store';
 import { useNotificationStore } from '@/lib/store/notification.store';
@@ -48,8 +49,8 @@ interface StreakModalProps {
   onRestored?: () => void;
 }
 
-const XP_RESTORE_COST = 50;
-const XP_SHIELD_BUY_COST = 100;
+const XP_RESTORE_COST = 200; // Disciplined cost to revive a missed streak day
+const XP_SHIELD_BUY_COST = STREAK_SHIELD_XP_COST; // Unified 600 XP across app
 
 export const StreakModal: React.FC<StreakModalProps> = ({
   isVisible,

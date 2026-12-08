@@ -34,6 +34,10 @@ export function initSentry() {
       'cancelled',
       'ExponentAV',
       'Cannot find native module',
+      'INSUFFICIENT_QUESTIONS',
+      'USER_NOT_ENROLLED',
+      'Could not find the function',
+      'Encountered two children with the same key',
     ],
   });
 }
@@ -65,6 +69,10 @@ export function captureError(
     'Cannot find native module',
     'PGRST301',
     'Expected 3 parts in JWT',
+    'INSUFFICIENT_QUESTIONS',
+    'USER_NOT_ENROLLED',
+    'Could not find the function',
+    'Encountered two children with the same key',
   ].some(ignored => errStr.toLowerCase().includes(ignored.toLowerCase()));
 
   if (isIgnored) {

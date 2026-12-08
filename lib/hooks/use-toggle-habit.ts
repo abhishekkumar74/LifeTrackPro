@@ -1,3 +1,4 @@
+import { useCallback } from 'react';
 import * as Haptics from 'expo-haptics';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { supabase } from '@/lib/supabase/client';
@@ -35,28 +36,33 @@ export async function toggleHabit(
   currentlyDone: boolean,
   onOptimisticUpdate: (done: boolean) => void,
   date?: string
-) {
+): Promise<boolean> {
   const newDone = !currentlyDone;
   
   // 1. Optimistic update immediately
   onOptimisticUpdate(newDone);
 
-  // 2. Get user
-  const { data: { user }, error: authError } = 
-    await supabase.auth.getUser();
+  // 2. Haptic feedback immediately (non-blocking)
+  Haptics.impactAsync(
+    Haptics.ImpactFeedbackStyle.Light
+  ).catch(() => {});
+
+  // 3. Get user from local session first to avoid extra network latency before DB upsert
+  let user = (await supabase.auth.getSession()).data.session?.user ?? null;
+  let authError: any = null;
+  if (!user) {
+    const res = await supabase.auth.getUser();
+    user = res.data.user;
+    authError = res.error;
+  }
   if (!user || authError) {
     // Rollback
     onOptimisticUpdate(currentlyDone);
     handleSupabaseError(authError || new Error('No user in toggleHabit'), 'habit_toggle_auth');
-    return;
+    return false;
   }
   
   const targetDate = date || getTodayLocal();
-  
-  // 3. Haptic feedback
-  await Haptics.impactAsync(
-    Haptics.ImpactFeedbackStyle.Light
-  ).catch(() => {});
   
   // 4. Upsert to database with comprehensive rollback and offline recording
   try {
@@ -83,6 +89,7 @@ export async function toggleHabit(
         done: newDone,
         timestamp: Date.now(),
       });
+      return false;
     } else {
       trackEvent('habit_toggled', {
         habit_id: habitId,
@@ -100,6 +107,7 @@ export async function toggleHabit(
           actionText: 'View Habit Streaks',
         });
       }
+      return true;
     }
   } catch (err: any) {
     // Clean rollback on unhandled network exceptions
@@ -112,6 +120,7 @@ export async function toggleHabit(
       done: newDone,
       timestamp: Date.now(),
     });
+    return false;
   }
 }
 
@@ -123,14 +132,14 @@ interface ToggleHabitParams {
 }
 
 export function useToggleHabit() {
-  const toggle = async ({
+  const toggle = useCallback(async ({
     habitId,
     date,
     completedToday,
     onOptimisticUpdate,
-  }: ToggleHabitParams) => {
-    await toggleHabit(habitId, completedToday, onOptimisticUpdate, date);
-  };
+  }: ToggleHabitParams): Promise<boolean> => {
+    return toggleHabit(habitId, completedToday, onOptimisticUpdate, date);
+  }, []);
 
   return { toggleHabit: toggle };
 }
