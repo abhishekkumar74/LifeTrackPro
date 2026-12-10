@@ -5840,6 +5840,383 @@ export const FALLBACK_SSC_QUESTIONS: AuthenticFallbackQuestion[] = [
   }
 ];
 
+export const FALLBACK_UPSC_QUESTIONS: AuthenticFallbackQuestion[] = [
+  {
+    question_number: 1,
+    subject: 'Ethics (GS 4)',
+    chapter: 'Ethics & Human Interface',
+    difficulty: 'medium',
+    pyq_year: 2024,
+    paper_code: 'UPSC-GS4-01',
+    question_text: 'In Immanuel Kant’s deontological ethics, an action is morally right primarily when it:',
+    options: [
+      { label: 'A', text: 'Maximizes overall happiness for the greatest number of people' },
+      { label: 'B', text: 'Is performed out of duty in accordance with a universalizable moral law' },
+      { label: 'C', text: 'Conforms to prevailing social customs and traditions' },
+      { label: 'D', text: 'Produces the highest personal utility for the agent' },
+    ],
+    correct_option: 'B',
+    explanation: 'Kant’s Categorical Imperative holds that moral worth depends on acting from duty and following maxims that can be willed as universal laws, regardless of consequences.',
+  },
+  {
+    question_number: 2,
+    subject: 'Ethics (GS 4)',
+    chapter: 'Foundational Values for Civil Service',
+    difficulty: 'easy',
+    pyq_year: 2024,
+    paper_code: 'UPSC-GS4-02',
+    question_text: 'Which of the following is NOT one of the Seven Principles of Public Life recommended by the Nolan Committee?',
+    options: [
+      { label: 'A', text: 'Selflessness' },
+      { label: 'B', text: 'Integrity' },
+      { label: 'C', text: 'Profitability' },
+      { label: 'D', text: 'Objectivity' },
+    ],
+    correct_option: 'C',
+    explanation: 'The Nolan Committee’s Seven Principles of Public Life are Selflessness, Integrity, Objectivity, Accountability, Openness, Honesty, and Leadership.',
+  },
+  {
+    question_number: 3,
+    subject: 'Ethics (GS 4)',
+    chapter: 'Emotional Intelligence',
+    difficulty: 'medium',
+    pyq_year: 2023,
+    paper_code: 'UPSC-GS4-03',
+    question_text: 'According to Daniel Goleman’s model, which component of Emotional Intelligence enables a civil servant to understand citizens’ distress from their perspective?',
+    options: [
+      { label: 'A', text: 'Empathy' },
+      { label: 'B', text: 'Self-regulation' },
+      { label: 'C', text: 'Intrinsic motivation' },
+      { label: 'D', text: 'Technical competence' },
+    ],
+    correct_option: 'A',
+    explanation: 'Empathy is the social awareness pillar of Emotional Intelligence that allows an administrator to sense, understand, and respond constructively to others’ emotions and needs.',
+  },
+  {
+    question_number: 4,
+    subject: 'Ethics (GS 4)',
+    chapter: 'Probity in Governance',
+    difficulty: 'medium',
+    pyq_year: 2023,
+    paper_code: 'UPSC-GS4-04',
+    question_text: 'What is the primary ethical distinction between a "Code of Ethics" and a "Code of Conduct" in public administration?',
+    options: [
+      { label: 'A', text: 'Code of Conduct is only for private companies, whereas Code of Ethics applies to NGOs' },
+      { label: 'B', text: 'Code of Ethics states broad moral principles, whereas Code of Conduct lays down specific enforceable rules' },
+      { label: 'C', text: 'Code of Conduct is always unwritten, whereas Code of Ethics is a criminal statute' },
+      { label: 'D', text: 'Both terms are legally identical with no functional difference' },
+    ],
+    correct_option: 'B',
+    explanation: 'A Code of Ethics articulates aspirational values and principles guiding judgment, while a Code of Conduct specifies concrete do’s and don’ts for compliance.',
+  },
+  {
+    question_number: 5,
+    subject: 'Ethics (GS 4)',
+    chapter: 'Ethics & Human Interface',
+    difficulty: 'medium',
+    pyq_year: 2022,
+    paper_code: 'UPSC-GS4-05',
+    question_text: 'Aristotle’s concept of the "Golden Mean" in virtue ethics suggests that moral virtue lies:',
+    options: [
+      { label: 'A', text: 'In strict asceticism and complete rejection of material comfort' },
+      { label: 'B', text: 'In following majority opinion during public controversies' },
+      { label: 'C', text: 'In strictly obeying statutory penalties without discretion' },
+      { label: 'D', text: 'Between the extremes of deficiency and excess' },
+    ],
+    correct_option: 'D',
+    explanation: 'For Aristotle, virtue (e.g., courage) is a balanced mean between two vices: deficiency (cowardice) and excess (rashness).',
+  },
+  {
+    question_number: 6,
+    subject: 'Ethics (GS 4)',
+    chapter: 'Attitude & Aptitude',
+    difficulty: 'easy',
+    pyq_year: 2022,
+    paper_code: 'UPSC-GS4-06',
+    question_text: 'In the ABC model of attitude, what do the letters A, B, and C stand for?',
+    options: [
+      { label: 'A', text: 'Affective, Behavioural, Cognitive' },
+      { label: 'B', text: 'Accountability, Bureaucracy, Compliance' },
+      { label: 'C', text: 'Awareness, Belief, Character' },
+      { label: 'D', text: 'Authority, Balance, Credibility' },
+    ],
+    correct_option: 'A',
+    explanation: 'The ABC (tripartite) model defines attitude through Affective (feelings), Behavioural (predisposition to act), and Cognitive (beliefs/thoughts) components.',
+  },
+  {
+    question_number: 7,
+    subject: 'Ethics (GS 4)',
+    chapter: 'Case Studies',
+    difficulty: 'hard',
+    pyq_year: 2024,
+    paper_code: 'UPSC-GS4-07',
+    question_text: 'A District Magistrate discovers that a relative’s firm is among the bidders for a public relief tender under her jurisdiction. What is the most ethical course of action?',
+    options: [
+      { label: 'A', text: 'Award the tender to the relative if their bid is only slightly higher' },
+      { label: 'B', text: 'Disclose the conflict of interest in writing and recuse herself from the tender committee' },
+      { label: 'C', text: 'Cancel the entire relief project indefinitely to avoid scrutiny' },
+      { label: 'D', text: 'Ask the relative to bid under a different employee’s name' },
+    ],
+    correct_option: 'B',
+    explanation: 'Full disclosure and formal recusal uphold impartiality, integrity, and public trust while ensuring the relief tender proceeds fairly without delay.',
+  },
+  {
+    question_number: 8,
+    subject: 'Ethics (GS 4)',
+    chapter: 'Probity in Governance',
+    difficulty: 'medium',
+    pyq_year: 2023,
+    paper_code: 'UPSC-GS4-08',
+    question_text: 'Which mechanism is specifically designed to institutionalize transparency and empower citizens to hold public authorities accountable in India?',
+    options: [
+      { label: 'A', text: 'Official Secrets Act, 1923' },
+      { label: 'B', text: 'Preventive Detention' },
+      { label: 'C', text: 'Right to Information Act, 2005' },
+      { label: 'D', text: 'Doctrine of Pleasure' },
+    ],
+    correct_option: 'C',
+    explanation: 'The RTI Act, 2005 promotes openness, transparency, and citizen oversight over public authorities, strengthening probity in governance.',
+  },
+  {
+    question_number: 9,
+    subject: 'Ethics (GS 4)',
+    chapter: 'Moral Thinkers',
+    difficulty: 'medium',
+    pyq_year: 2021,
+    paper_code: 'UPSC-GS4-09',
+    question_text: 'Mahatma Gandhi’s "Talisman" advises decision-makers, when in doubt, to:',
+    options: [
+      { label: 'A', text: 'Prioritize rapid GDP growth above all social considerations' },
+      { label: 'B', text: 'Consult only senior administrative officers before acting' },
+      { label: 'C', text: 'Recall the face of the poorest and weakest person and ask if the step will help them' },
+      { label: 'D', text: 'Defer decisions until consensus is reached in Parliament' },
+    ],
+    correct_option: 'C',
+    explanation: 'Gandhiji’s Talisman centers public policy and ethical judgment on the welfare and dignity of the poorest and most vulnerable citizen.',
+  },
+  {
+    question_number: 10,
+    subject: 'Ethics (GS 4)',
+    chapter: 'Foundational Values for Civil Service',
+    difficulty: 'medium',
+    pyq_year: 2021,
+    paper_code: 'UPSC-GS4-10',
+    question_text: 'What is the key difference between "Sympathy" and "Compassion" in public service?',
+    options: [
+      { label: 'A', text: 'Sympathy is illegal in administration, whereas compassion is mandatory' },
+      { label: 'B', text: 'Compassion combines understanding another’s suffering with an active desire to alleviate it' },
+      { label: 'C', text: 'Sympathy applies only to family members, whereas compassion applies to animals' },
+      { label: 'D', text: 'Compassion means ignoring rules whenever someone cries' },
+    ],
+    correct_option: 'B',
+    explanation: 'While sympathy feels pity for another’s misfortune, compassion moves from empathy into purposeful action to relieve suffering within ethical and legal bounds.',
+  },
+  {
+    question_number: 11,
+    subject: 'Ethics (GS 4)',
+    chapter: 'Ethics & Human Interface',
+    difficulty: 'hard',
+    pyq_year: 2020,
+    paper_code: 'UPSC-GS4-11',
+    question_text: 'John Rawls’ "Veil of Ignorance" thought experiment is used to derive principles of:',
+    options: [
+      { label: 'A', text: 'Absolute monarchy' },
+      { label: 'B', text: 'Retributive warfare' },
+      { label: 'C', text: 'Mercantilist trade policy' },
+      { label: 'D', text: 'Justice as fairness' },
+    ],
+    correct_option: 'D',
+    explanation: 'Behind the Veil of Ignorance, rational individuals do not know their class, wealth, or status, leading them to choose fair principles that protect the least advantaged.',
+  },
+  {
+    question_number: 12,
+    subject: 'Ethics (GS 4)',
+    chapter: 'Probity in Governance',
+    difficulty: 'medium',
+    pyq_year: 2022,
+    paper_code: 'UPSC-GS4-12',
+    question_text: 'A "Citizen’s Charter" primarily aims to improve public service delivery by:',
+    options: [
+      { label: 'A', text: 'Publishing clear service standards, timelines, and grievance redressal mechanisms' },
+      { label: 'B', text: 'Privatizing all municipal corporations' },
+      { label: 'C', text: 'Eliminating judicial review of administrative orders' },
+      { label: 'D', text: 'Increasing taxes for faster clearances' },
+    ],
+    correct_option: 'A',
+    explanation: 'Citizen’s Charters commit public agencies to transparent quality standards, turnaround times, and accessible grievance redressal.',
+  },
+  {
+    question_number: 13,
+    subject: 'Ethics (GS 4)',
+    chapter: 'Case Studies',
+    difficulty: 'hard',
+    pyq_year: 2024,
+    paper_code: 'UPSC-GS4-13',
+    question_text: 'An honest officer receives a verbal order from a superior to bypass mandatory environmental clearance for a politically sensitive project. What should the officer do?',
+    options: [
+      { label: 'A', text: 'Execute the verbal order immediately without creating any record' },
+      { label: 'B', text: 'Politely point out the statutory requirement and request written instructions if the superior insists, while recording objections' },
+      { label: 'C', text: 'Leak confidential department files to social media anonymously' },
+      { label: 'D', text: 'Resign immediately without informing anyone' },
+    ],
+    correct_option: 'B',
+    explanation: 'All India Services Conduct Rules require civil servants to follow lawful written orders and politely record legal/procedural objections when verbal orders contravene statute.',
+  },
+  {
+    question_number: 14,
+    subject: 'Ethics (GS 4)',
+    chapter: 'Foundational Values for Civil Service',
+    difficulty: 'easy',
+    pyq_year: 2020,
+    paper_code: 'UPSC-GS4-14',
+    question_text: '"Political neutrality" of a civil servant means:',
+    options: [
+      { label: 'A', text: 'Refusing to implement lawful policies of an elected government' },
+      { label: 'B', text: 'Offering fearless, objective advice and implementing lawful policies impartially regardless of which party is in power' },
+      { label: 'C', text: 'Publicly campaigning for the ruling coalition' },
+      { label: 'D', text: 'Never voting in general elections' },
+    ],
+    correct_option: 'B',
+    explanation: 'Civil service neutrality requires impartial, non-partisan advice and faithful execution of lawful policies under any elected government.',
+  },
+  {
+    question_number: 15,
+    subject: 'Ethics (GS 4)',
+    chapter: 'Attitude & Aptitude',
+    difficulty: 'medium',
+    pyq_year: 2021,
+    paper_code: 'UPSC-GS4-15',
+    question_text: 'In Aristotelian rhetoric, which three modes of persuasion influence attitude change?',
+    options: [
+      { label: 'A', text: 'Ethos, Pathos, and Logos' },
+      { label: 'B', text: 'Id, Ego, and Superego' },
+      { label: 'C', text: 'Thesis, Antithesis, and Synthesis' },
+      { label: 'D', text: 'Dharma, Artha, and Kama' },
+    ],
+    correct_option: 'A',
+    explanation: 'Aristotle identified Ethos (credibility/character), Pathos (emotional appeal), and Logos (logical reasoning) as the three pillars of persuasion.',
+  },
+  {
+    question_number: 16,
+    subject: 'General Studies 2',
+    chapter: 'Indian Constitution & Polity',
+    difficulty: 'medium',
+    pyq_year: 2024,
+    paper_code: 'UPSC-GS2-01',
+    question_text: 'Which Constitutional Amendment introduced the Goods and Services Tax (GST) in India?',
+    options: [
+      { label: 'A', text: '99th Constitutional Amendment Act' },
+      { label: 'B', text: '101st Constitutional Amendment Act' },
+      { label: 'C', text: '103rd Constitutional Amendment Act' },
+      { label: 'D', text: '105th Constitutional Amendment Act' },
+    ],
+    correct_option: 'B',
+    explanation: 'The 101st Constitutional Amendment Act, 2016 enabled the rollout of GST and created the GST Council under Article 279A.',
+  },
+  {
+    question_number: 17,
+    subject: 'General Studies 2',
+    chapter: 'Indian Constitution & Polity',
+    difficulty: 'easy',
+    pyq_year: 2023,
+    paper_code: 'UPSC-GS2-02',
+    question_text: 'Under which Article of the Indian Constitution can the Supreme Court issue writs for the enforcement of Fundamental Rights?',
+    options: [
+      { label: 'A', text: 'Article 19' },
+      { label: 'B', text: 'Article 21' },
+      { label: 'C', text: 'Article 32' },
+      { label: 'D', text: 'Article 226' },
+    ],
+    correct_option: 'C',
+    explanation: 'Article 32 empowers the Supreme Court to issue writs (Habeas Corpus, Mandamus, Prohibition, Certiorari, Quo Warranto) for Fundamental Rights; Article 226 applies to High Courts.',
+  },
+  {
+    question_number: 18,
+    subject: 'General Studies 1',
+    chapter: 'Modern Indian History',
+    difficulty: 'medium',
+    pyq_year: 2023,
+    paper_code: 'UPSC-GS1-01',
+    question_text: 'The Ilbert Bill controversy (1883) during Lord Ripon’s viceroyalty was related to:',
+    options: [
+      { label: 'A', text: 'Abolition of salt tax in Bengal' },
+      { label: 'B', text: 'Empowering Indian judges to try European British subjects' },
+      { label: 'C', text: 'Partition of Bengal into two provinces' },
+      { label: 'D', text: 'Introduction of separate electorates' },
+    ],
+    correct_option: 'B',
+    explanation: 'The Ilbert Bill sought to remove judicial disqualification based on race by allowing senior Indian magistrates to try European British subjects.',
+  },
+  {
+    question_number: 19,
+    subject: 'General Studies 1',
+    chapter: 'Physical & Human Geography',
+    difficulty: 'medium',
+    pyq_year: 2022,
+    paper_code: 'UPSC-GS1-02',
+    question_text: 'Which of the following rivers flows through a rift valley in India?',
+    options: [
+      { label: 'A', text: 'Narmada' },
+      { label: 'B', text: 'Godavari' },
+      { label: 'C', text: 'Krishna' },
+      { label: 'D', text: 'Kaveri' },
+    ],
+    correct_option: 'A',
+    explanation: 'The Narmada and Tapi rivers flow westward through rift valleys between the Vindhya and Satpura ranges.',
+  },
+  {
+    question_number: 20,
+    subject: 'General Studies 3',
+    chapter: 'Indian Economy & Budgeting',
+    difficulty: 'medium',
+    pyq_year: 2024,
+    paper_code: 'UPSC-GS3-01',
+    question_text: 'In India, which institution is responsible for formulating and conducting Monetary Policy through the Monetary Policy Committee (MPC)?',
+    options: [
+      { label: 'A', text: 'NITI Aayog' },
+      { label: 'B', text: 'SEBI' },
+      { label: 'C', text: 'Reserve Bank of India' },
+      { label: 'D', text: 'Finance Commission' },
+    ],
+    correct_option: 'C',
+    explanation: 'The Reserve Bank of India (RBI), through its statutory Monetary Policy Committee under the RBI Act, sets the policy repo rate to maintain price stability.',
+  },
+  {
+    question_number: 21,
+    subject: 'General Studies 3',
+    chapter: 'Environment & Ecology',
+    difficulty: 'easy',
+    pyq_year: 2023,
+    paper_code: 'UPSC-GS3-02',
+    question_text: 'Which convention specifically aims at the conservation of wetlands of international importance?',
+    options: [
+      { label: 'A', text: 'Basel Convention' },
+      { label: 'B', text: 'Ramsar Convention' },
+      { label: 'C', text: 'Stockholm Convention' },
+      { label: 'D', text: 'Montreal Protocol' },
+    ],
+    correct_option: 'B',
+    explanation: 'Adopted in 1971 in Ramsar, Iran, the Ramsar Convention provides the framework for conservation and wise use of wetlands.',
+  },
+  {
+    question_number: 22,
+    subject: 'Current Affairs',
+    chapter: 'Daily Newspaper Analysis',
+    difficulty: 'medium',
+    pyq_year: 2024,
+    paper_code: 'UPSC-CA-01',
+    question_text: 'The "Panchamrit" pledges announced by India at COP26 in Glasgow relate primarily to:',
+    options: [
+      { label: 'A', text: 'Digital payment interoperability across SAARC' },
+      { label: 'B', text: 'Climate action, renewable energy targets, and net-zero by 2070' },
+      { label: 'C', text: 'Deep-sea mineral exploration in the Arctic' },
+      { label: 'D', text: 'Agricultural export subsidies under WTO' },
+    ],
+    correct_option: 'B',
+    explanation: 'India’s Panchamrit climate commitments include 500 GW non-fossil capacity by 2030 and achieving net-zero emissions by 2070.',
+  },
+];
+
 // In-memory key registry for offline grading
 const offlineAnswerKeyRegistry = new Map<
   string,
@@ -5856,11 +6233,13 @@ const offlineAnswerKeyRegistry = new Map<
 /**
  * Generates an authentic offline quiz session with:
  * - 0% repetition guarantee (every question in the quiz is strictly unique)
- * - Strict subject focus (GK gets GK, English gets English, Quant gets Quant, etc.)
+ * - Strict subject focus (Ethics gets Ethics, GK gets GK, English gets English, Quant gets Quant, etc.)
+ * - Evenly randomized option order (Fisher-Yates) so A/B/C/D are balanced (~25% each)
  * - Balanced round-robin interleaving when "All Subjects" (Mix) is selected
  */
 export function generateLocalQuizSession(params: {
   examId: string;
+  examSlug?: string | null;
   subjectId?: string | null;
   subjectName?: string | null;
   chapterId?: string | null;
@@ -5872,6 +6251,7 @@ export function generateLocalQuizSession(params: {
 }): QuizSessionResponse {
   const {
     examId,
+    examSlug,
     subjectName,
     difficulties = ['easy', 'medium', 'hard'],
     pyqYear,
@@ -5879,22 +6259,57 @@ export function generateLocalQuizSession(params: {
     durationMinutes,
   } = params;
 
+  const slugLower = (examSlug || examId || '').toLowerCase();
+  const subjLower = (subjectName || '').toLowerCase().trim();
+
+  const isUpsc =
+    slugLower.includes('upsc') ||
+    slugLower.includes('pcs') ||
+    subjLower.includes('ethics') ||
+    subjLower.includes('gs 1') ||
+    subjLower.includes('gs 2') ||
+    subjLower.includes('gs 3') ||
+    subjLower.includes('gs 4') ||
+    subjLower.includes('gs1') ||
+    subjLower.includes('gs2') ||
+    subjLower.includes('gs3') ||
+    subjLower.includes('gs4') ||
+    subjLower.includes('general studies') ||
+    subjLower.includes('csat');
+
   const isSsc =
-    (examId &&
+    !isUpsc &&
+    ((examId &&
       (examId.toLowerCase().includes('ssc') ||
         examId === '4a946c19-0815-4abb-8efe-05e6d6564944')) ||
-    (subjectName &&
-      (subjectName.toLowerCase().includes('quant') ||
-        subjectName.toLowerCase().includes('reasoning') ||
-        subjectName.toLowerCase().includes('english') ||
-        subjectName.toLowerCase().includes('awareness') ||
-        subjectName.toLowerCase().includes('gk') ||
-        subjectName.toLowerCase().includes('general knowledge')));
+      slugLower.includes('ssc') ||
+      slugLower.includes('cgl') ||
+      slugLower.includes('chsl') ||
+      slugLower.includes('mts') ||
+      slugLower.includes('gd') ||
+      (subjLower &&
+        (subjLower.includes('quant') ||
+          subjLower.includes('reasoning') ||
+          subjLower.includes('english') ||
+          subjLower.includes('awareness') ||
+          subjLower.includes('gk') ||
+          subjLower.includes('general knowledge'))));
 
-  // Base pool
-  const basePool: AuthenticFallbackQuestion[] = isSsc
-    ? [...FALLBACK_SSC_QUESTIONS]
-    : [...FALLBACK_NEET_QUESTIONS];
+  // Base pool routed strictly by exam family
+  const basePool: AuthenticFallbackQuestion[] = isUpsc
+    ? [
+        ...FALLBACK_UPSC_QUESTIONS,
+        ...FALLBACK_SSC_QUESTIONS.filter(
+          (q) =>
+            q.subject === 'General Awareness' ||
+            q.subject === 'English Comprehension' ||
+            q.subject === 'General Intelligence & Reasoning' ||
+            q.subject === 'Quantitative Aptitude'
+        ),
+      ]
+    : isSsc
+      ? [...FALLBACK_SSC_QUESTIONS]
+      : [...FALLBACK_NEET_QUESTIONS];
 
   const isAllSubjects =
     !subjectName ||
@@ -5909,8 +6324,9 @@ export function generateLocalQuizSession(params: {
     // -------------------------------------------------------------------------
     // BALANCED MIX MODE: Round-robin across ALL subjects in the curriculum
     // -------------------------------------------------------------------------
+    const mixPool = isUpsc ? [...FALLBACK_UPSC_QUESTIONS] : basePool;
     const bySubject: Record<string, AuthenticFallbackQuestion[]> = {};
-    basePool.forEach((q) => {
+    mixPool.forEach((q) => {
       // Optional year / difficulty filter
       if (pyqYear && q.pyq_year !== pyqYear) return;
       if (difficulties && difficulties.length > 0 && !difficulties.includes(q.difficulty)) return;
@@ -5920,7 +6336,7 @@ export function generateLocalQuizSession(params: {
 
     // Fallback if difficulty / year filter was too strict
     if (Object.keys(bySubject).length === 0) {
-      basePool.forEach((q) => {
+      mixPool.forEach((q) => {
         if (!bySubject[q.subject]) bySubject[q.subject] = [];
         bySubject[q.subject].push(q);
       });
@@ -5962,17 +6378,38 @@ export function generateLocalQuizSession(params: {
     // STRICT SINGLE-SUBJECT MODE: Only questions matching the selected subject
     // -------------------------------------------------------------------------
     const sName = subjectName.toLowerCase().trim();
-    let subjectFiltered = basePool.filter((q) => {
+    const subjectFiltered = basePool.filter((q) => {
       const qSub = q.subject.toLowerCase();
+      if (sName.includes('ethics') || sName.includes('gs 4') || sName.includes('gs4')) {
+        return qSub.includes('ethics') || qSub.includes('gs 4');
+      }
+      if (sName.includes('general studies 1') || sName.includes('gs 1') || sName.includes('gs1')) {
+        return qSub === 'general studies 1' || qSub === 'general awareness';
+      }
+      if (sName.includes('general studies 2') || sName.includes('gs 2') || sName.includes('gs2')) {
+        return qSub === 'general studies 2' || qSub === 'general awareness';
+      }
+      if (sName.includes('general studies 3') || sName.includes('gs 3') || sName.includes('gs3')) {
+        return qSub === 'general studies 3' || qSub === 'general awareness';
+      }
+      if (sName.includes('csat')) {
+        return (
+          qSub === 'english comprehension' ||
+          qSub === 'general intelligence & reasoning' ||
+          qSub === 'quantitative aptitude'
+        );
+      }
+      if (sName.includes('current affairs')) {
+        return qSub === 'current affairs' || qSub === 'general awareness';
+      }
       if (
         sName.includes('awareness') ||
         sName.includes('gk') ||
         sName.includes('general knowledge') ||
-        sName.includes('current affairs') ||
         sName.includes('general studies') ||
         sName === 'ga'
       ) {
-        return qSub === 'general awareness';
+        return qSub === 'general awareness' || qSub.startsWith('general studies');
       }
       if (sName.includes('english') || sName.includes('comprehension') || sName.includes('verbal')) {
         return qSub === 'english comprehension';
@@ -6005,8 +6442,9 @@ export function generateLocalQuizSession(params: {
       return qSub.includes(sName);
     });
 
+    // Never silently fall back to unrelated subjects (e.g. Physics for Ethics)
     if (subjectFiltered.length === 0) {
-      subjectFiltered = basePool;
+      throw new Error(`INSUFFICIENT_QUESTIONS: No practice questions available yet for "${subjectName}".`);
     }
 
     // Secondary filters: Year and Difficulty
@@ -6043,22 +6481,38 @@ export function generateLocalQuizSession(params: {
   const startedAt = new Date().toISOString();
   const expiresAt = new Date(Date.now() + timeLimitSeconds * 1000).toISOString();
 
-  const posMarks = isSsc ? 2 : 4;
-  const negMarks = isSsc ? 0.5 : 1;
+  const posMarks = isSsc || isUpsc ? 2 : 4;
+  const negMarks = isSsc ? 0.5 : isUpsc ? 0.66 : 1;
+  const optionLetters: ('A' | 'B' | 'C' | 'D')[] = ['A', 'B', 'C', 'D'];
 
   const questions: QuizQuestionItem[] = selected.map((q, idx) => {
     const qId = 'local-q-' + attemptId + '-' + (idx + 1);
-    const optionItems = q.options.map((opt) => ({
-      id: 'opt-' + qId + '-' + opt.label,
-      label: opt.label,
-      text: opt.text,
-      image_url: null,
-    }));
+
+    // Fisher-Yates shuffle options so correct answers are evenly distributed across A/B/C/D
+    const shuffledRaw = [...q.options];
+    for (let i = shuffledRaw.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [shuffledRaw[i], shuffledRaw[j]] = [shuffledRaw[j], shuffledRaw[i]];
+    }
+
+    let correctOptionId = '';
+    const optionItems = shuffledRaw.map((opt, optIdx) => {
+      const newLabel = optionLetters[optIdx] || opt.label;
+      const optId = 'opt-' + qId + '-' + newLabel;
+      if (opt.label === q.correct_option) {
+        correctOptionId = optId;
+      }
+      return {
+        id: optId,
+        label: newLabel,
+        text: opt.text,
+        image_url: null,
+      };
+    });
 
     // Register correct answer in memory registry
-    const correctOpt = optionItems.find((o) => o.label === q.correct_option);
     offlineAnswerKeyRegistry.set(qId, {
-      correctOptionLabel: correctOpt?.id || q.correct_option,
+      correctOptionLabel: correctOptionId || optionItems[0]?.id || q.correct_option,
       explanation: q.explanation,
       positiveMarks: posMarks,
       negativeMarks: negMarks,

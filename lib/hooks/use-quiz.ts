@@ -17,6 +17,7 @@ import {
 
 export interface StartQuizParams {
   examId: string;
+  examSlug?: string | null;
   subjectId?: string | null;
   subjectName?: string | null;
   chapterId?: string | null;
@@ -38,6 +39,7 @@ export function useStartQuizMutation() {
   return useMutation<QuizSessionResponse, Error, StartQuizParams>({
     mutationFn: async ({
       examId,
+      examSlug = null,
       subjectId = null,
       subjectName = null,
       chapterId = null,
@@ -88,6 +90,7 @@ export function useStartQuizMutation() {
         if (isSchemaMismatch || error?.code === '42501' || error?.message?.includes('INSUFFICIENT_QUESTIONS')) {
           return generateLocalQuizSession({
             examId,
+            examSlug,
             subjectId,
             subjectName,
             chapterId,
@@ -110,6 +113,7 @@ export function useStartQuizMutation() {
         ) {
           return generateLocalQuizSession({
             examId,
+            examSlug,
             subjectId,
             subjectName,
             chapterId,

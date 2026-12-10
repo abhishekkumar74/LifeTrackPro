@@ -1,5 +1,5 @@
 import type { ComponentProps } from 'react';
-import { View, Pressable, Text, StyleSheet } from 'react-native';
+import { View, Pressable, Text, StyleSheet, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import {
   IconLayoutDashboard,
@@ -25,11 +25,20 @@ const FOCUS_ROUTE = 'focus';
 
 export default function FloatingTabBar({ state, navigation }: BottomTabBarProps) {
   const insets = useSafeAreaInsets();
+  const { width } = useWindowDimensions();
   const currentRoute = state.routes[state.index];
 
   if (currentRoute?.name === FOCUS_ROUTE) {
     return null;
   }
+
+  // Responsive sizing for compact/medium screens (360–400dp) vs larger screens
+  const isCompactOrMedium = width <= 400;
+  const horizontalMargin = isCompactOrMedium ? 14 : 16;
+  const fabSize = isCompactOrMedium ? 54 : 60;
+  const tabIconSize = isCompactOrMedium ? 20 : 22;
+  const fabIconSize = isCompactOrMedium ? 25 : 28;
+  const bottomPad = insets.bottom > 0 ? insets.bottom + 4 : 12;
 
   const go = (route: any, focused: boolean) => {
     const e = navigation.emit({ type: 'tabPress', target: route.key, canPreventDefault: true });
@@ -37,8 +46,27 @@ export default function FloatingTabBar({ state, navigation }: BottomTabBarProps)
   };
 
   return (
-    <View style={[s.wrap, { paddingBottom: Math.max(insets.bottom, 12) }]}>
-      <View style={s.pill}>
+    <View
+      pointerEvents="box-none"
+      style={[
+        s.wrap,
+        {
+          left: horizontalMargin,
+          right: horizontalMargin,
+          paddingBottom: bottomPad,
+          gap: isCompactOrMedium ? 10 : 12,
+        },
+      ]}
+    >
+      <View
+        style={[
+          s.pill,
+          {
+            padding: isCompactOrMedium ? 4 : 5,
+            borderRadius: isCompactOrMedium ? 28 : 30,
+          },
+        ]}
+      >
         {state.routes.map((route, i) => {
           const t = TABS[route.name];
           if (!t) return null;
@@ -48,10 +76,28 @@ export default function FloatingTabBar({ state, navigation }: BottomTabBarProps)
             <Pressable
               key={route.key}
               onPress={() => go(route, focused)}
-              style={[s.tab, focused && s.tabActive]}
+              style={[
+                s.tab,
+                {
+                  paddingVertical: isCompactOrMedium ? 6 : 8,
+                  borderRadius: isCompactOrMedium ? 24 : 26,
+                },
+                focused && s.tabActive,
+              ]}
             >
-              <t.Icon size={22} color={color} strokeWidth={1.8} />
-              <Text style={[s.label, { color }, focused && { fontWeight: '500' }]}>{t.label}</Text>
+              <t.Icon size={tabIconSize} color={color} strokeWidth={1.85} />
+              <Text
+                numberOfLines={1}
+                adjustsFontSizeToFit
+                minimumFontScale={0.85}
+                style={[
+                  s.label,
+                  { color, fontSize: isCompactOrMedium ? 10.5 : 11 },
+                  focused && { fontWeight: '600' },
+                ]}
+              >
+                {t.label}
+              </Text>
             </Pressable>
           );
         })}
@@ -62,9 +108,17 @@ export default function FloatingTabBar({ state, navigation }: BottomTabBarProps)
           <Pressable
             key={route.key}
             onPress={() => go(route, state.index === i)}
-            style={[s.focusBtn, state.index === i && s.focusActive]}
+            style={[
+              s.focusBtn,
+              {
+                width: fabSize,
+                height: fabSize,
+                borderRadius: fabSize / 2,
+              },
+              state.index === i && s.focusActive,
+            ]}
           >
-            <IconStopwatch size={30} color="#fff" strokeWidth={1.8} />
+            <IconStopwatch size={fabIconSize} color="#fff" strokeWidth={1.85} />
           </Pressable>
         ) : null
       )}

@@ -308,6 +308,7 @@ export function QuizHubView({ embedded = false }: QuizHubViewProps) {
 
       await startQuizMutation.mutateAsync({
         examId: targetExamId,
+        examSlug: activeEnrollment?.slug || null,
         subjectId: targetSubjectId,
         subjectName: selectedSubject?.name || null,
         difficulties: selectedDifficulties,

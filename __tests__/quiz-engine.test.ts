@@ -711,5 +711,72 @@ describe('LifeTrack Pro Quiz Engine — Logic & Security Suite', () => {
       const mixPrompts = new Set(mixSession.questions.map((q: any) => q.question_text));
       expect(mixPrompts.size).toBe(10); // Zero duplicate questions
     });
+
+    test('UPSC Ethics (GS 4) strictly serves Ethics questions and never falls back to Physics', () => {
+      const { generateLocalQuizSession, evaluateLocalQuizAttempt } = require('@/lib/constants/quiz-fallback-data');
+      const ethicsSession = generateLocalQuizSession({
+        examId: '741564b6-893c-41a6-a400-0e830cc42163',
+        examSlug: 'upsc-cse',
+        subjectName: 'Ethics (GS 4)',
+        questionCount: 15,
+      });
+
+      expect(ethicsSession.questions).toHaveLength(15);
+      expect(ethicsSession.questions.every((q: any) => q.subject_name === 'Ethics (GS 4)')).toBe(true);
+      expect(ethicsSession.questions.some((q: any) => q.subject_name === 'Physics')).toBe(false);
+
+      // Verify grading works with shuffled options
+      const firstQ = ethicsSession.questions[0];
+      const evalRes = evaluateLocalQuizAttempt(ethicsSession.attempt_id, [
+        { question_id: firstQ.id, selected_option_ids: [firstQ.options[0].id], time_spent_seconds: 5 },
+      ]);
+      expect(evalRes.questions[0].correct_option_ids).toHaveLength(1);
+      expect(firstQ.options.some((o: any) => o.id === evalRes.questions[0].correct_option_ids[0])).toBe(true);
+    });
+
+    test('unknown subject throws INSUFFICIENT_QUESTIONS instead of leaking Physics questions', () => {
+      const { generateLocalQuizSession } = require('@/lib/constants/quiz-fallback-data');
+      expect(() =>
+        generateLocalQuizSession({
+          examId: 'ca-foundation',
+          examSlug: 'ca-foundation',
+          subjectName: 'Principles of Accounting',
+          questionCount: 10,
+        })
+      ).toThrow('INSUFFICIENT_QUESTIONS');
+    });
+
+    test('local quiz options are shuffled evenly across A, B, C, D without Option A bias', () => {
+      const { generateLocalQuizSession, evaluateLocalQuizAttempt } = require('@/lib/constants/quiz-fallback-data');
+      const counts: Record<string, number> = { A: 0, B: 0, C: 0, D: 0 };
+
+      for (let i = 0; i < 30; i++) {
+        const session = generateLocalQuizSession({
+          examId: 'neet',
+          examSlug: 'neet',
+          subjectName: 'Physics',
+          questionCount: 10,
+        });
+        const res = evaluateLocalQuizAttempt(
+          session.attempt_id,
+          session.questions.map((q: any) => ({
+            question_id: q.id,
+            selected_option_ids: [],
+            time_spent_seconds: 1,
+          }))
+        );
+        res.questions.forEach((graded: any, idx: number) => {
+          const correctId = graded.correct_option_ids[0];
+          const matchedOpt = session.questions[idx].options.find((o: any) => o.id === correctId);
+          if (matchedOpt) counts[matchedOpt.label]++;
+        });
+      }
+
+      // Out of 300 questions, each option A/B/C/D should appear well above 10% (no Option A lock)
+      expect(counts.A).toBeGreaterThan(35);
+      expect(counts.B).toBeGreaterThan(35);
+      expect(counts.C).toBeGreaterThan(35);
+      expect(counts.D).toBeGreaterThan(35);
+    });
   });
 });

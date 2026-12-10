@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { AppState, AppStateStatus, Alert } from 'react-native';
 import { useQueryClient } from '@tanstack/react-query';
+import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
 import { supabase } from '../supabase/client';
 import { useFocusStore, resyncFocusTimer } from '../store/focus.store';
 import { showActiveFocusNotification } from '../notifications';
@@ -9,10 +10,25 @@ import { useNotificationStore } from '../store/notification.store';
 
 export function useAppLifecycle() {
   const queryClient = useQueryClient();
+  const isFocusRunning = useFocusStore((s) => s.isRunning);
   const appState = useRef<AppStateStatus>(
     AppState.currentState
   );
   const backgroundTime = useRef<number>(0);
+
+  // Prevent screen auto-lock / sleep while focus timer is actively running
+  useEffect(() => {
+    const KEEP_AWAKE_TAG = 'focus-timer';
+    if (isFocusRunning) {
+      activateKeepAwakeAsync(KEEP_AWAKE_TAG).catch(() => {});
+    } else {
+      deactivateKeepAwake(KEEP_AWAKE_TAG).catch(() => {});
+    }
+
+    return () => {
+      deactivateKeepAwake(KEEP_AWAKE_TAG).catch(() => {});
+    };
+  }, [isFocusRunning]);
 
   useEffect(() => {
     const subscription = AppState.addEventListener(
